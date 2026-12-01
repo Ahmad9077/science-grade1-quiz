@@ -31,7 +31,7 @@ export function Home({ progress, muted, onToggleSound, onOpenTopic, onStartTest 
       <section className="home-body">
         <button type="button" className="test-banner press rise" style={{ ...toneStyle('test'), ...order(0) }} onClick={onStartTest}>
           <span className="test-banner-art" aria-hidden="true">
-            <Art art="pic:polar-scene" />
+            <Art art="pic:kid-running" />
           </span>
           <span className="test-banner-text">
             <span className="test-banner-title">نموذج الاختبار</span>

@@ -3,7 +3,7 @@ import { WORDS } from '../audience'
 import { BigButton, PreviewBadge, order } from './ui'
 
 /** The book's own creatures around the mark: sea on one side, land on the other. */
-const ORBIT = ['pic:fish', 'pic:squirrel', 'pic:bird', 'pic:rabbit', 'pic:whale', 'pic:cactus', 'pic:seaweed', 'pic:zebra']
+const ORBIT = ['pic:eye', 'pic:ear', 'pic:nose', 'pic:hand', 'pic:tongue', 'pic:food-fresh', 'pic:kid-happy', 'pic:body-boy']
 
 export function Splash({ onStart }: { onStart: () => void }) {
   return (

@@ -187,6 +187,13 @@ describe('catalog', () => {
     }
     expect([...used].sort()).toEqual(Object.keys(PICS).sort())
   })
+
+  it('shows only pictures that exist on the splash, home and results screens', () => {
+    for (const file of fs.readdirSync('src/components')) {
+      const source = fs.readFileSync(`src/components/${file}`, 'utf8')
+      for (const match of source.matchAll(/["']pic:([a-z0-9-]+)["']/g)) expect(Object.keys(PICS), `${file} ${match[1]}`).toContain(match[1])
+    }
+  })
 })
 
 describe('narration', () => {
