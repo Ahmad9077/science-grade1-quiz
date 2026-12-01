@@ -3597,3 +3597,21 @@ p {
   box-shadow: 0 4px 0 var(--ink);
   font-weight: 900;
 }
+
+/* Third test: small objects and foods are drawn as pictures (emoji), as big as the book's icons. */
+.tick-option.kind-emoji .tick-art,
+.picture-board .art-emoji,
+.rows-board .art-emoji,
+.key-card .art-emoji {
+  font-size: clamp(56px, 15vw, 84px);
+}
+
+.tick-option.kind-emoji .art-emoji,
+.picture-board .art-emoji {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+.feedback-answer .art-emoji {
+  font-size: 56px;
+}

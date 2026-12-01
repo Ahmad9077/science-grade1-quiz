@@ -48,10 +48,19 @@ const OLD_LINES = [
 ]
 
 describe('catalog', () => {
-  it('has the two lessons of the card, with enough questions each', () => {
-    expect(TOPICS.map((topic) => topic.id)).toEqual(['habitats', 'protect'])
-    expect(TOPICS.map((topic) => topic.title)).toEqual(['أين تعيش الكائنات الحية؟', 'كيف نحمي أماكن عيش الكائنات الحية؟'])
-    for (const topic of TOPICS) expect(QUESTIONS.filter((question) => question.topic === topic.id).length).toBeGreaterThanOrEqual(30)
+  it('has the eight lessons of the card in the book order, with enough questions each', () => {
+    expect(TOPICS.map((topic) => topic.id)).toEqual(['body', 'sight', 'hearing', 'smell', 'touch', 'taste', 'eating', 'edible'])
+    expect(TOPICS.map((topic) => topic.title)).toEqual([
+      'ما أجزاء جسم الإنسان؟',
+      'كيف نرى الأشياء؟',
+      'كيف نسمع الأصوات؟',
+      'كيف تساعدنا حاسة الشم؟',
+      'كيف نكتشف الأشياء بحاسة اللمس؟',
+      'كيف نعرف طعم الأشياء؟',
+      'ماذا نأكل؟',
+      'ما الأطعمة الصالحة للأكل؟',
+    ])
+    for (const topic of TOPICS) expect(QUESTIONS.filter((question) => question.topic === topic.id).length).toBeGreaterThanOrEqual(11)
   })
 
   it('keeps permanent, readable question keys', () => {
@@ -60,9 +69,10 @@ describe('catalog', () => {
     for (const question of QUESTIONS) expect(question.key).toMatch(new RegExp(`^${question.topic}:${question.format}-[a-z0-9-]+$`))
   })
 
-  it('asks every style of the Ministry bank and the book', () => {
+  it('asks the styles of the Ministry bank for this chapter', () => {
     const formats = new Set(QUESTIONS.map((question) => question.format))
-    for (const format of Object.keys(INSTRUCTIONS) as Format[]) expect(formats).toContain(format)
+    expect([...formats].sort()).toEqual(['choose', 'circle', 'number', 'scene', 'table', 'tf', 'tick', 'word'])
+    for (const format of formats) expect(INSTRUCTIONS[format as Format].length).toBeGreaterThan(10)
   })
 
   it('shows the paper instruction line and no diacritics on screen', () => {
@@ -124,19 +134,42 @@ describe('catalog', () => {
   })
 
   it('judges circling in a picture: nothing wrong, and enough right', () => {
-    const litter = QUESTIONS.find((question) => question.key === 'protect:scene-litter-desert')!.scene!
-    expect(sceneCorrect(litter, ['smoke', 'can', 'bag'])).toBe(true)
-    expect(sceneCorrect(litter, ['smoke', 'can'])).toBe(false)
-    expect(sceneCorrect(litter, ['smoke', 'can', 'bag', 'tent'])).toBe(false)
-    const sea = QUESTIONS.find((question) => question.key === 'habitats:scene-sea-mistake')!.scene!
-    expect(sceneCorrect(sea, ['rabbit', 'bird'])).toBe(true)
-    expect(sceneCorrect(sea, ['rabbit'])).toBe(false)
+    const arms = QUESTIONS.find((question) => question.key === 'body:scene-arms')!.scene!
+    expect(sceneCorrect(arms, ['arm', 'arm-2'])).toBe(true)
+    expect(sceneCorrect(arms, ['arm'])).toBe(false)
+    expect(sceneCorrect(arms, ['arm', 'arm-2', 'head'])).toBe(false)
+    const head = QUESTIONS.find((question) => question.key === 'body:scene-head')!.scene!
+    expect(sceneCorrect(head, ['head'])).toBe(true)
+    expect(sceneCorrect(head, ['belly'])).toBe(false)
+  })
+
+  it('knows the book: each sense and its organ, tastes, textures and food', () => {
+    const organ: Record<string, string> = { sight: 'eye', hearing: 'ear', smell: 'nose', touch: 'hand', taste: 'tongue' }
+    for (const [topic, pic] of Object.entries(organ)) {
+      const question = QUESTIONS.find((entry) => entry.key === `${topic}:tick-organ`)!
+      expect(question.draw!.right.map((option) => option.id)).toEqual([pic])
+      expect(question.draw!.wrong.map((option) => option.id)).not.toContain(pic)
+    }
+    const right = (key: string) => QUESTIONS.find((question) => question.key === key)!.draw!.right.map((option) => option.id)
+    expect(right('taste:tick-sour')).toEqual(['lemon'])
+    expect(right('taste:tick-bitter')).toEqual(['coffee'])
+    expect(right('touch:tick-soft')).toEqual(['feather'])
+    expect(right('smell:tick-mask')).toEqual(['mask'])
+    expect(right('edible:tick-preserved')).toEqual(['can'])
+    const number = QUESTIONS.find((question) => question.key === 'body:number-labels')!
+    expect(number.rows.map((row) => [row.text, row.answer])).toEqual([['الرأس', 'head'], ['الذراع', 'arm'], ['الرجل', 'leg']])
+    const truth = (key: string) => QUESTIONS.find((question) => question.key === key)!.answer
+    expect(truth('body:tf-head-bottom')).toBe('no')
+    expect(truth('sight:tf-eye-organ')).toBe('yes')
+    expect(truth('touch:tf-same')).toBe('no')
+    expect(truth('edible:tf-fridge')).toBe('yes')
+    expect(truth('edible:tf-kinds')).toBe('no')
   })
 
   it('has every picture it shows, and no picture it never shows', () => {
     const files = fs.readdirSync('public/pics').map((file) => file.replace(/\.jpg$/, ''))
     expect(files.sort()).toEqual(Object.keys(PICS).sort())
-    const used = new Set<string>(['fish', 'squirrel', 'bird', 'rabbit', 'whale', 'cactus', 'seaweed', 'zebra', 'polar-scene'])
+    const used = new Set<string>()
     for (const topic of TOPICS) topic.art.flatMap(picturesOf).forEach((id) => used.add(id))
     for (const question of QUESTIONS) {
       const arts = [
@@ -165,10 +198,10 @@ describe('narration', () => {
       expect(cue.text, cue.id).not.toMatch(shortCounts)
       expect(cue.text, cue.id).not.toMatch(/(?<![\u0600-\u06FF])(امم|أوه|آه|اوه)(?![\u0600-\u06FF])/)
     }
-    // «القاري» is shown as written and sent to the voice as «الگاري», so its ق sounds like the one in «نقول».
-    expect(FACTS.bike.say).toContain('القاري')
-    expect(audioCues().find((cue) => cue.id === 'ar/f/bike')!.text).toContain('الگاري')
     expect(audioCues().filter((cue) => cue.text.includes('قاري'))).toEqual([])
+    // This test's own lines (1 December 2026) have no «…» pauses, which the voice read as sighs.
+    for (const cue of audioCues()) if (/^ar\/[proft]\//.test(cue.id)) expect(cue.text, cue.id).not.toContain('…')
+    for (const fact of Object.values(FACTS)) expect(fact.say).not.toContain('…')
   })
 
   const cues = audioCues()

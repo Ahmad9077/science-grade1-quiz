@@ -28,8 +28,9 @@ MODEL = 'eleven_v4'
 SETTINGS = {'stability': 0.5, 'similarity_boost': 0.8, 'style': 0.2}
 # Explanations and questions are read a little slower so a young learner can follow them.
 SPEED = {'ar/f/': 0.88, 'ar/p/': 0.92, 'ar/r/': 0.92, 'ar/o/': 0.95, 'ar/q/': 0.95, 'ar/ui/': 0.97}
-SAFETY_MARGIN = 400
-CREDITS_PER_CHAR = 0.34
+# Measured on 28 November 2026 (Arabic test 3): about 0.22 credits per character with eleven_v4.
+SAFETY_MARGIN = 60
+CREDITS_PER_CHAR = 0.24
 
 
 def api_key():

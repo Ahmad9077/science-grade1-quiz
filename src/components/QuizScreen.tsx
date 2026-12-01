@@ -5,7 +5,7 @@ import { AUDIENCE } from '../audience'
 import { useNarrator } from '../audio/NarratorContext'
 import type { Cue } from '../audio/player'
 import { sfx } from '../audio/sfx'
-import { FACTS, clip, roundClips, sceneCorrect, shown, type Line, type Option, type Question, type Row, type Spot } from '../data/catalog'
+import { FACTS, FACTS_SPOKEN, clip, roundClips, sceneCorrect, shown, type Line, type Option, type Question, type Row, type Spot } from '../data/catalog'
 import { TONES, toneStyle, type ToneId } from '../data/tones'
 import { arabicNumber } from '../domain/format'
 import { arrangeOptions, testSlot } from '../domain/round'
@@ -59,7 +59,7 @@ export function QuizScreen({ round, intro, onExit, onFinish }: QuizScreenProps) 
   const correctOption = question.options.find((option) => option.id === question.answer)
   const tone = round.kind === 'test' ? question.topic : round.tone
   const fact = FACTS[question.fact]
-  const factCues: Cue[] = [{ clip: clip.fact(question.fact), gap: 450 }]
+  const factCues: Cue[] = FACTS_SPOKEN ? [{ clip: clip.fact(question.fact), gap: 450 }] : []
   // The instruction line, the question, then each written choice while its tile lights up,
   // or the first sentence of a table or a numbered picture (the board reads the others in turn).
   const askCues = useMemo<Cue[]>(() => {

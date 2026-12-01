@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ASK_LINES, QUESTIONS, STREAKS, cheers, shown } from '../../src/data/catalog'
+import { ASK_LINES, QUESTIONS, STREAKS, TOPICS, cheers, shown } from '../../src/data/catalog'
 import { PRACTICE_SIZE, TEST_PLAN, TEST_SIZE, arrangeOptions, buildPractice, buildTest, orderQuestions, starsFor, testSlot } from '../../src/domain/round'
 import { Deck } from '../../src/domain/variety'
 import { cheerFor, lineOf } from '../../src/domain/voice'
@@ -15,45 +15,48 @@ function seeded(seed: number) {
 describe('rounds', () => {
   it('builds a lesson round of different styles from one lesson', () => {
     for (let seed = 1; seed < 40; seed += 1) {
-      const round = buildPractice('habitats', [], [], seeded(seed))
+      const round = buildPractice(TOPICS[seed % TOPICS.length]!.id, [], [], seeded(seed))
       expect(round).toHaveLength(PRACTICE_SIZE)
-      expect(round.every((question) => question.topic === 'habitats')).toBe(true)
+      expect(new Set(round.map((question) => question.topic)).size).toBe(1)
       expect(new Set(round.map((question) => question.key)).size).toBe(PRACTICE_SIZE)
       const formats = round.map((question) => question.format)
-      for (const format of new Set(formats)) expect(formats.filter((other) => other === format).length).toBeLessThanOrEqual(2)
+      // At most two of a style while the lesson has others; a lesson of three styles fills up with ✓ boxes.
+      for (const format of new Set(formats)) expect(formats.filter((other) => other === format).length).toBeLessThanOrEqual(4)
+      expect(new Set(formats).size).toBeGreaterThanOrEqual(3)
     }
   })
 
-  it('lays the mock test out like the Ministry paper and spreads both lessons', () => {
+  it('lays the mock test out like the Ministry paper and spreads the eight lessons', () => {
     for (let seed = 1; seed < 40; seed += 1) {
       const test = buildTest([], [], seeded(seed))
       expect(test).toHaveLength(TEST_SIZE)
       test.forEach((question, n) => expect(TEST_PLAN[n]!.formats).toContain(question.format))
-      const habitats = test.filter((question) => question.topic === 'habitats').length
-      expect(habitats).toBeGreaterThanOrEqual(4)
-      expect(habitats).toBeLessThanOrEqual(6)
+      const topics = new Set(test.map((question) => question.topic))
+      expect(topics.size).toBeGreaterThanOrEqual(6)
+      for (const topic of topics) expect(test.filter((question) => question.topic === topic).length).toBeLessThanOrEqual(3)
     }
     expect(testSlot(0)).toEqual({ slot: 1, part: 1, parts: 3 })
     expect(testSlot(5)).toEqual({ slot: 2, part: 3, parts: 3 })
     expect(testSlot(7)).toEqual({ slot: 4, part: 1, parts: 1 })
+    expect(testSlot(9)).toEqual({ slot: 5, part: 2, parts: 2 })
   })
 
   it('puts Hub-preferred keys first and recently seen questions last', () => {
-    const pool = QUESTIONS.filter((question) => question.topic === 'protect')
+    const pool = QUESTIONS.filter((question) => question.topic === 'touch')
     const ordered = orderQuestions(pool, [pool[5]!.key], [pool[0]!.key], seeded(3))
     expect(ordered[0]!.key).toBe(pool[5]!.key)
     expect(ordered.at(-1)!.key).toBe(pool[0]!.key)
   })
 
   it('keeps chosen questions first when a preview asks for them', () => {
-    const round = buildPractice('protect', ['protect:number-harm-places', 'protect:scene-litter-desert'], [], seeded(2), true)
-    expect(round.slice(0, 2).map((question) => question.key)).toEqual(['protect:number-harm-places', 'protect:scene-litter-desert'])
+    const round = buildPractice('body', ['body:number-labels', 'body:scene-arms'], [], seeded(2), true)
+    expect(round.slice(0, 2).map((question) => question.key)).toEqual(['body:number-labels', 'body:scene-arms'])
   })
 
   it('keeps ✓ before ✗ and the two bracketed words in the book order', () => {
     const tf = QUESTIONS.find((question) => question.format === 'tf')!
     expect(arrangeOptions(tf, seeded(9)).map((option) => option.id)).toEqual(['yes', 'no'])
-    const word = QUESTIONS.find((question) => question.key === 'habitats:word-places')!
+    const word = QUESTIONS.find((question) => question.key === 'body:word-different')!
     expect(arrangeOptions(word, seeded(9)).map((option) => option.label)).toEqual(['متشابهة', 'مختلفة'])
   })
 

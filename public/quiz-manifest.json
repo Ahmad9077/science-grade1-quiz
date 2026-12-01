@@ -2,12 +2,12 @@
   "id": "science-grade1",
   "quizId": "science-grade1",
   "title": "علوم",
-  "description": "اختبار العلوم الثاني للصف الأول (الفصل الثالث: المواطن الطبيعية): أين تعيش الكائنات الحية؟ وكيف نحمي أماكن عيشها؟ بأسلوب بنك أسئلة الوزارة.",
+  "description": "اختبار العلوم الثالث للصف الأول (الوحدة الثانية: جسم الإنسان، الفصل الأول: الحواس الخمس): أجزاء الجسم، والحواس الخمس، وماذا نأكل، والأطعمة الصالحة للأكل، بأسلوب بنك أسئلة الوزارة.",
   "recommendedAge": "5–7",
   "basePath": "/science-grade1-quiz/",
   "questionsPerRound": 8,
-  "testQuestions": 10,
-  "topics": ["habitats", "protect"],
+  "testQuestions": 12,
+  "topics": ["body", "sight", "hearing", "smell", "touch", "taste", "eating", "edible"],
   "capabilities": {
     "audio": true,
     "adaptive": true,
@@ -15,5 +15,5 @@
     "answerReview": true,
     "challenge": false
   },
-  "version": "2.0.0"
+  "version": "3.0.0"
 }

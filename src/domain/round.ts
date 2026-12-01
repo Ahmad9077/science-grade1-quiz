@@ -8,10 +8,10 @@ export type { Random }
 export const PRACTICE_SIZE = 8
 
 /**
- * The mock test, laid out like the Ministry's question bank for this term: «السؤال الأول» ✓ in
- * the box, «الثاني» ✓/✗ sentences, «الثالث» the numbers table, «الرابع» the animals and their
- * homes, then one of the book's picture questions and one written question. `slot` is the
- * paper's «السؤال الأول، الثاني…» an entry belongs to.
+ * The mock test, laid out like the Ministry's question bank for this chapter: «السؤال الأول» ✓ in
+ * the box, «الثاني» ✓/✗ sentences, «الثالث» the numbers table, «الرابع» sorting by numbers, then
+ * the bank's drawings to label or circle and the written questions. `slot` is the paper's
+ * «السؤال الأول، الثاني…» an entry belongs to. Twelve questions spread over the eight lessons.
  */
 export const TEST_PLAN: { slot: number; formats: Format[] }[] = [
   { slot: 1, formats: ['tick'] },
@@ -21,9 +21,11 @@ export const TEST_PLAN: { slot: number; formats: Format[] }[] = [
   { slot: 2, formats: ['tf'] },
   { slot: 2, formats: ['tf'] },
   { slot: 3, formats: ['table'] },
-  { slot: 4, formats: ['homes'] },
-  { slot: 5, formats: ['scene', 'number', 'color', 'cross', 'circle'] },
-  { slot: 6, formats: ['choose', 'word', 'sort'] },
+  { slot: 4, formats: ['table'] },
+  { slot: 5, formats: ['scene', 'number', 'circle'] },
+  { slot: 5, formats: ['scene', 'number', 'circle'] },
+  { slot: 6, formats: ['choose', 'word'] },
+  { slot: 6, formats: ['choose', 'word'] },
 ]
 export const TEST_SIZE = TEST_PLAN.length
 
@@ -76,7 +78,7 @@ export function buildPractice(
   return dressRound(mixKinds(chosen, random), random)
 }
 
-/** One question per entry of the plan, spreading the two lessons as evenly as the plan allows. */
+/** One question per entry of the plan, spreading the eight lessons as evenly as the plan allows. */
 export function buildTest(
   preferredKeys: readonly string[] = [],
   recentKeys: readonly string[] = [],

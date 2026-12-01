@@ -1,6 +1,6 @@
 import { audioContext, onAudioReset } from './context'
 
-const AUDIO_REVISION = 'maryam-v5-2026-11-08'
+const AUDIO_REVISION = 'maryam-v6-2026-12-01'
 // A clip that fails to download (a weak connection) is tried again before it is skipped.
 const LOAD_ATTEMPTS = 3
 const OPTION_GAP_MS = 320

@@ -12,899 +12,677 @@
     "style": 0.2
   },
   "clips": {
-    "ar/f/bike": {
-      "text": "الگاري ما يطلع دخان، فهو أحسن للهوا من السيارة.",
-      "hash": "b475109cffeb7323",
-      "durationMs": 4449,
-      "bytes": 36196
-    },
-    "ar/f/burning": {
-      "text": "لما نحرق الزبالة… الدخان يوصخ الهوا، والرماد يضر التربة.",
-      "hash": "e53c155e5fcf0a5b",
-      "durationMs": 5517,
-      "bytes": 44764
-    },
-    "ar/f/burrow": {
-      "text": "الجحر حفرة في الأرض… يسكن فيها الأرنب، والحصني بعد.",
-      "hash": "bb2a13ecd28d99fe",
-      "durationMs": 5330,
-      "bytes": 43301
-    },
-    "ar/f/clean-beach": {
-      "text": "الشاطي النظيف نلعب فيه ونسبح بأمان. أما الوصخ، فيضرنا ويضر السمك.",
-      "hash": "1175024d7bbbd027",
-      "durationMs": 7125,
-      "bytes": 57512
-    },
-    "ar/f/cloth-bag": {
-      "text": "كيس القماش… نستخدمه مرة ومرتين وثلاث، بدل كيس البلاستيك.",
-      "hash": "7fd2eca8ccc7d998",
-      "durationMs": 5843,
-      "bytes": 47272
-    },
-    "ar/f/dead-fish": {
-      "text": "السمكة ماتت لأن الناس قطوا الزبالة في البحر.",
-      "hash": "9926938e49e540ff",
-      "durationMs": 3815,
-      "bytes": 31180
-    },
-    "ar/f/harm-animals": {
-      "text": "لما نوصخ البحر والبر… الحيوانات تمرض، وممكن تموت.",
-      "hash": "99082a5e62705045",
-      "durationMs": 4945,
-      "bytes": 40167
-    },
-    "ar/f/harm-behaviors": {
-      "text": "في أشياء تضر الأماكن اللي تعيش فيها الكائنات… مثل رمي الزبالة، ودخان المصانع، وقطع الشجر، ودخان السيارات.",
-      "hash": "1bee230db03ae53b",
-      "durationMs": 9520,
-      "bytes": 76738
-    },
-    "ar/f/harm-places": {
-      "text": "أكياس الزبالة على الأرض تضر التربة… والدخان فوق يضر الهوا… والزبالة في الماي تضر الماي.",
-      "hash": "9e930ca9a0350426",
-      "durationMs": 8455,
-      "bytes": 68170
-    },
-    "ar/f/in-water": {
-      "text": "الأخطبوط، والسمكة، والمرجان… بيتهم الماي، ما يعيشون برا البحر.",
-      "hash": "89fa7f7c9aac7f00",
-      "durationMs": 5893,
-      "bytes": 47690
-    },
-    "ar/f/land-places": {
-      "text": "على اليابسة… في الغابة، والصحرا، والثلج، والسهول… كلها أماكن تعيش فيها الكائنات الحية.",
-      "hash": "c191191f58775455",
-      "durationMs": 8355,
-      "bytes": 67334
-    },
-    "ar/f/land-water": {
-      "text": "في كائنات تعيش على اليابسة… يعني على الأرض. وفي كائنات تعيش في الماي.",
-      "hash": "e82cc3db9d84bd9d",
-      "durationMs": 6320,
-      "bytes": 51034
-    },
-    "ar/f/litter-harm": {
-      "text": "القواطي، والأكياس، والدخان… كلها تضر المكان اللي نلعب فيه.",
-      "hash": "356e9c6b8d32d737",
-      "durationMs": 5545,
-      "bytes": 44973
-    },
-    "ar/f/lost-home": {
-      "text": "إذا الحيوان خسر بيته… ما يلقى مكان يحميه من المطر والبرد والخطر.",
-      "hash": "7729a9073815cfc2",
-      "durationMs": 5717,
-      "bytes": 46227
-    },
-    "ar/f/nest": {
-      "text": "العش بيت الطيور. تبنيه فوق الشجرة، وتحط فيه بيضها.",
-      "hash": "d5e9aacff1178e6c",
-      "durationMs": 5040,
-      "bytes": 40794
-    },
-    "ar/f/on-land": {
-      "text": "الجمل، والسحلية، والنخلة… كلهم يعيشون على اليابسة، في البر.",
-      "hash": "8d6891f24aec29b2",
-      "durationMs": 5954,
-      "bytes": 48108
-    },
-    "ar/f/places-differ": {
-      "text": "الكائنات الحية… مو كلها تعيش بنفس المكان. كل واحد له مكان يناسبه.",
-      "hash": "cd457a0c848edc13",
-      "durationMs": 6124,
-      "bytes": 49571
-    },
-    "ar/f/plant-trees": {
-      "text": "نزرع الشجر… وما نقطعه. الشجر ينظف الهوا، ويصير بيت للطيور.",
-      "hash": "dc9bdb9bb75de467",
-      "durationMs": 6144,
-      "bytes": 49780
-    },
-    "ar/f/plants-harmed": {
-      "text": "إذا النبات تضرر… الكائنات الثانية بعد تمرض أو تموت، لأنها تحتاجه.",
-      "hash": "06cba91c813f5507",
-      "durationMs": 6472,
-      "bytes": 52287
-    },
-    "ar/f/polar-water": {
-      "text": "في الصورة… الحوت والسمكة بس يعيشون في الماي. الباقين يمشون على الثلج.",
-      "hash": "96c4678a88760dd5",
-      "durationMs": 6166,
-      "bytes": 49989
-    },
-    "ar/f/put-in-bin": {
-      "text": "الزبالة مكانها السلة… مو الأرض، ولا البحر.",
-      "hash": "ed1114b216dcbd6d",
-      "durationMs": 4006,
-      "bytes": 32643
-    },
-    "ar/f/recycle": {
-      "text": "إعادة التدوير… يعني نسوي من النفايات أشياء جديدة، وتقل الزبالة في أرضنا.",
-      "hash": "2730fa3cb3ceba4f",
-      "durationMs": 6935,
-      "bytes": 56049
-    },
-    "ar/f/sea-animals": {
-      "text": "الحوت، والدلفين، والقرش… يسبحون في البحر. أما الحمار الوحشي، فيمشي على اليابسة.",
-      "hash": "dcac5aa33a1f2e3c",
-      "durationMs": 7728,
-      "bytes": 62318
-    },
-    "ar/f/sea-mistake": {
-      "text": "الأرنب والعصفور… مكانهم مو في البحر! الأرنب على اليابسة، والعصفور فوق الشجر.",
-      "hash": "f0169d9f61cf817a",
-      "durationMs": 7171,
-      "bytes": 57930
-    },
-    "ar/f/sea-rocks": {
-      "text": "والسمك يتخبى بين الصخور والمرجان اللي في البحر. هذا بيته.",
-      "hash": "0cffc2ff373af584",
-      "durationMs": 4960,
-      "bytes": 40167
-    },
-    "ar/f/shelter-differs": {
-      "text": "مو كل الحيوانات لها نفس البيت… العصفور له عش، والأرنب له جحر، والسمكة لها صخور البحر.",
-      "hash": "9c28d6a69a05f614",
-      "durationMs": 8606,
-      "bytes": 69424
-    },
-    "ar/f/shelter-why": {
-      "text": "المأوى هو بيت الحيوان… يحميه من الخطر، ويساعده يعيش ويبقى.",
-      "hash": "59601c7a3cb0980d",
-      "durationMs": 5662,
-      "bytes": 45809
-    },
-    "ar/f/smoke-sick": {
-      "text": "دخان المصانع يوصخ الهوا… والناس يمرضون، ويكحون، ويصعب عليهم التنفس.",
-      "hash": "7a326cc9ed1e39a7",
-      "durationMs": 6760,
-      "bytes": 54586
-    },
-    "ar/f/sort-food": {
-      "text": "بقايا الأكل، والقشور… مكانها صندوق نفايات الأطعمة.",
-      "hash": "2ad705252ace59dd",
-      "durationMs": 4874,
-      "bytes": 39540
-    },
-    "ar/f/sort-paper": {
-      "text": "الورق مكانه صندوق النفايات الورقية.",
-      "hash": "8e0361e3498ebc6e",
-      "durationMs": 3263,
-      "bytes": 26583
-    },
-    "ar/f/sort-plastic": {
-      "text": "البلاستيك… مكانه صندوق النفايات البلاستيكية.",
-      "hash": "0ae79c0d8341c321",
-      "durationMs": 4077,
-      "bytes": 33270
-    },
-    "ar/f/tree-home": {
-      "text": "السنجاب… يسكن في الشجرة، داخل فتحة في جذعها.",
-      "hash": "c74019b1df9cb6e9",
-      "durationMs": 5200,
-      "bytes": 42256
-    },
-    "ar/f/turtle-plastic": {
-      "text": "السلحفاة أحيانا تحسب كيس البلاستيك أكل… وتاكله وتمرض.",
-      "hash": "9a26394ea1f541af",
-      "durationMs": 5701,
-      "bytes": 46227
-    },
-    "ar/f/waste-harm": {
-      "text": "الزبالة في البحر وفي البر تضر الكائنات الحية، وتخرب بيوتها.",
-      "hash": "abcb43ddf1eda712",
-      "durationMs": 5145,
-      "bytes": 41629
-    },
-    "ar/f/water-places": {
-      "text": "وفي الماي… البحر، والشعاب المرجانية… مليانة كائنات حية.",
-      "hash": "17a76fe904bcb2e5",
-      "durationMs": 5918,
-      "bytes": 47899
-    },
-    "ar/f/water-plant": {
-      "text": "الطحالب نبات… ينبت في الماي. أما الصبار والشجر، فينبتون على اليابسة.",
-      "hash": "399794d4678e51bd",
-      "durationMs": 6830,
-      "bytes": 55213
-    },
-    "ar/o/habitats-bird-home-1": {
-      "text": "العش",
-      "hash": "c0af312a7636f31a",
-      "durationMs": 921,
+    "ar/o/body-top-1": {
+      "text": "الراس",
+      "hash": "845554fe09f2c73d",
+      "durationMs": 925,
       "bytes": 7984
     },
-    "ar/o/habitats-bird-home-2": {
-      "text": "الجحر",
-      "hash": "26dcc8833f684570",
-      "durationMs": 893,
-      "bytes": 7775
-    },
-    "ar/o/habitats-bird-home-3": {
-      "text": "صخور البحر",
-      "hash": "d0f3a7966ecec816",
-      "durationMs": 1256,
-      "bytes": 10700
-    },
-    "ar/o/habitats-burrow-animals-1": {
-      "text": "الأرنب والحصني",
-      "hash": "f5cd9023f4bc8483",
-      "durationMs": 1762,
-      "bytes": 14671
-    },
-    "ar/o/habitats-burrow-animals-2": {
-      "text": "الدب والسنجاب",
-      "hash": "c9d43344e2b482f8",
-      "durationMs": 1726,
-      "bytes": 14462
-    },
-    "ar/o/habitats-burrow-animals-3": {
-      "text": "العصفور والذيب",
-      "hash": "df7c2f0a36883e52",
-      "durationMs": 1760,
-      "bytes": 14671
-    },
-    "ar/o/habitats-burrow-animals-4": {
-      "text": "الأرنب والسنجاب",
-      "hash": "4754b983a6151bac",
-      "durationMs": 1830,
-      "bytes": 15298
-    },
-    "ar/o/habitats-fennec-home-1": {
-      "text": "الجحر",
-      "hash": "26dcc8833f684570",
-      "durationMs": 1040,
-      "bytes": 8820
-    },
-    "ar/o/habitats-fennec-home-2": {
-      "text": "البحر",
-      "hash": "e5948282096a6f64",
-      "durationMs": 907,
-      "bytes": 7775
-    },
-    "ar/o/habitats-fennec-home-3": {
-      "text": "العش",
-      "hash": "c0af312a7636f31a",
-      "durationMs": 920,
-      "bytes": 7984
-    },
-    "ar/o/habitats-lost-home-1": {
-      "text": "ما يلقى مكان يحميه",
-      "hash": "e22684b9c3c32320",
-      "durationMs": 1820,
-      "bytes": 15089
-    },
-    "ar/o/habitats-lost-home-2": {
-      "text": "يصير أقوى",
-      "hash": "31b4143577667cc4",
-      "durationMs": 1200,
-      "bytes": 10074
-    },
-    "ar/o/habitats-lost-home-3": {
-      "text": "ما يتغير شي",
-      "hash": "d49c39cb778f9c72",
-      "durationMs": 1247,
-      "bytes": 10492
-    },
-    "ar/o/habitats-rabbit-home-1": {
-      "text": "الجحر",
-      "hash": "26dcc8833f684570",
-      "durationMs": 946,
+    "ar/o/body-top-2": {
+      "text": "البطن",
+      "hash": "b9f6fbe85020704b",
+      "durationMs": 960,
       "bytes": 8193
     },
-    "ar/o/habitats-rabbit-home-2": {
-      "text": "العش",
-      "hash": "c0af312a7636f31a",
-      "durationMs": 956,
-      "bytes": 8193
+    "ar/o/body-top-3": {
+      "text": "الريل",
+      "hash": "e104b90a08c3a51e",
+      "durationMs": 858,
+      "bytes": 7357
     },
-    "ar/o/habitats-rabbit-home-3": {
-      "text": "صخور البحر",
-      "hash": "d0f3a7966ecec816",
-      "durationMs": 1440,
-      "bytes": 12163
-    },
-    "ar/o/habitats-sea-shelter-1": {
-      "text": "الصخور اللي في البحر",
-      "hash": "3bece4c147fd1e51",
-      "durationMs": 1760,
-      "bytes": 14671
-    },
-    "ar/o/habitats-sea-shelter-2": {
-      "text": "أعشاش الطيور",
-      "hash": "0650f27cfdbe7622",
-      "durationMs": 1380,
-      "bytes": 11536
-    },
-    "ar/o/habitats-sea-shelter-3": {
-      "text": "جحور الأرانب",
-      "hash": "af62fd99d960393f",
-      "durationMs": 1502,
-      "bytes": 12581
-    },
-    "ar/o/habitats-squirrel-home-1": {
-      "text": "في الشجر",
-      "hash": "0ca556956e79270c",
-      "durationMs": 958,
-      "bytes": 8193
-    },
-    "ar/o/habitats-squirrel-home-2": {
-      "text": "في البحر",
-      "hash": "b7f093f92e4ba5f9",
-      "durationMs": 961,
-      "bytes": 8193
-    },
-    "ar/o/habitats-squirrel-home-3": {
-      "text": "في جحر تحت الأرض",
-      "hash": "8b055ac25ebfb2ec",
-      "durationMs": 1901,
-      "bytes": 15716
-    },
-    "ar/o/protect-burning-1": {
-      "text": "الهوا والتربة",
-      "hash": "4e4cac3af91c23d8",
-      "durationMs": 1653,
-      "bytes": 13835
-    },
-    "ar/o/protect-burning-2": {
-      "text": "الماي والهوا",
-      "hash": "5326d0d10ae6a770",
-      "durationMs": 1760,
-      "bytes": 14671
-    },
-    "ar/o/protect-burning-3": {
-      "text": "التربة والهوا والماي",
-      "hash": "235d8855c629373c",
-      "durationMs": 2445,
-      "bytes": 20105
-    },
-    "ar/o/protect-burning-4": {
-      "text": "التربة والماي",
-      "hash": "c218f8fe60ecf139",
-      "durationMs": 1618,
-      "bytes": 13417
-    },
-    "ar/o/protect-coughing-1": {
-      "text": "المرض وصعوبة التنفس",
-      "hash": "00471d57caa0bf50",
-      "durationMs": 2431,
-      "bytes": 20105
-    },
-    "ar/o/protect-coughing-2": {
-      "text": "القوة والنشاط",
-      "hash": "567e8ebef4119d6d",
-      "durationMs": 1866,
-      "bytes": 15507
-    },
-    "ar/o/protect-coughing-3": {
-      "text": "النوم الهادي",
-      "hash": "0a58e9a6281322a2",
-      "durationMs": 1520,
-      "bytes": 12790
-    },
-    "ar/o/protect-dead-fish-1": {
-      "text": "قط الزبالة في البحر",
-      "hash": "41eced15e55f2dac",
-      "durationMs": 1757,
-      "bytes": 14671
-    },
-    "ar/o/protect-dead-fish-2": {
-      "text": "قلة الماي",
-      "hash": "2747003b48edebb3",
-      "durationMs": 1235,
-      "bytes": 10492
-    },
-    "ar/o/protect-dead-fish-3": {
-      "text": "الجو الحار",
-      "hash": "a0245f21e599c63d",
-      "durationMs": 1381,
-      "bytes": 11536
-    },
-    "ar/o/protect-dead-fish-4": {
-      "text": "قلة الهوا",
-      "hash": "5fda26539b434187",
-      "durationMs": 1170,
-      "bytes": 9865
-    },
-    "ar/o/protect-harm-shown-1": {
-      "text": "دخان المصانع",
-      "hash": "e6d3d274b1e3e4de",
-      "durationMs": 1462,
-      "bytes": 12163
-    },
-    "ar/o/protect-harm-shown-2": {
-      "text": "قطع الشجر",
-      "hash": "7d3467726639f52d",
-      "durationMs": 1199,
-      "bytes": 10074
-    },
-    "ar/o/protect-harm-shown-3": {
-      "text": "قلة الماي",
-      "hash": "2747003b48edebb3",
-      "durationMs": 1160,
-      "bytes": 9865
-    },
-    "ar/o/protect-harm-shown-4": {
-      "text": "رمي الزبالة",
-      "hash": "6946cc29e9cff159",
-      "durationMs": 1304,
-      "bytes": 10909
-    },
-    "ar/o/protect-oiled-bird-1": {
-      "text": "تمرض الحيوانات وتموت",
-      "hash": "d743c6c69948e805",
-      "durationMs": 2358,
-      "bytes": 19478
-    },
-    "ar/o/protect-oiled-bird-2": {
-      "text": "تكبر الحيوانات بسرعة",
-      "hash": "e4245e8bfa6e062f",
-      "durationMs": 2105,
-      "bytes": 17388
-    },
-    "ar/o/protect-oiled-bird-3": {
-      "text": "تبني الحيوانات بيوت يديدة",
-      "hash": "53e1c3e71b21875f",
-      "durationMs": 2355,
-      "bytes": 19478
-    },
-    "ar/o/protect-plants-harmed-1": {
-      "text": "تمرض أو تموت",
-      "hash": "b3194c0fce29883a",
-      "durationMs": 1811,
-      "bytes": 15089
-    },
-    "ar/o/protect-plants-harmed-2": {
-      "text": "تكبر وتقوى",
-      "hash": "4ac8b8e74a4779ea",
-      "durationMs": 1830,
-      "bytes": 15298
-    },
-    "ar/o/protect-plants-harmed-3": {
-      "text": "ما يصير لها شي",
-      "hash": "bbfa7d715f1ea1c7",
-      "durationMs": 1360,
-      "bytes": 11536
-    },
-    "ar/o/protect-turtle-1": {
-      "text": "تاكل الزبالة وتحسبها أكل",
-      "hash": "9a58f1f207b88945",
-      "durationMs": 2560,
-      "bytes": 20940
-    },
-    "ar/o/protect-turtle-2": {
-      "text": "تسبح وايد",
-      "hash": "0afffc9092efcb23",
-      "durationMs": 1600,
-      "bytes": 13417
-    },
-    "ar/o/protect-turtle-3": {
-      "text": "تنام على الرمل",
-      "hash": "76ff6a1ae855ec8e",
-      "durationMs": 1459,
-      "bytes": 12163
-    },
-    "ar/p/habitats/choose-bird-home": {
-      "text": "هذا الطير… شنو مأواه؟",
-      "hash": "a35017b4e12e6c3c",
-      "durationMs": 2471,
-      "bytes": 20314
-    },
-    "ar/p/habitats/choose-burrow-animals": {
-      "text": "الحيوانات اللي ممكن تعيش في هالمأوى… منو؟",
-      "hash": "d47640cced7014d7",
-      "durationMs": 3483,
-      "bytes": 28464
-    },
-    "ar/p/habitats/choose-fennec-home": {
-      "text": "الحصني اللي يعيش في الصحرا… وين بيته؟",
-      "hash": "1ba4e90e7e870413",
-      "durationMs": 3123,
-      "bytes": 25538
-    },
-    "ar/p/habitats/choose-lost-home": {
-      "text": "إذا الحيوان خسر مأواه… شنو يصير له؟",
-      "hash": "cd64038cda2a148e",
-      "durationMs": 3139,
-      "bytes": 25747
-    },
-    "ar/p/habitats/choose-rabbit-home": {
-      "text": "هذا الأرنب… شنو مأواه؟",
-      "hash": "4c26e1aa0536f9c7",
-      "durationMs": 2561,
-      "bytes": 21149
-    },
-    "ar/p/habitats/choose-sea-shelter": {
-      "text": "سمك البحر… شنو يستخدم بيت له؟",
-      "hash": "cdab9a9837897bd9",
-      "durationMs": 3046,
-      "bytes": 24911
-    },
-    "ar/p/habitats/choose-squirrel-home": {
-      "text": "السنجاب… وين يسوي بيته؟",
-      "hash": "88239346621cafb7",
-      "durationMs": 2709,
-      "bytes": 22194
-    },
-    "ar/p/habitats/circle-water-creatures": {
-      "text": "نحط دائرة على كل الكائنات الحية اللي تعيش في الماي.",
-      "hash": "e1eda86c2f2b063d",
-      "durationMs": 4071,
-      "bytes": 33061
-    },
-    "ar/p/habitats/scene-polar-water": {
-      "text": "نحط دائرة على الحيوانات اللي تعيش في الماي، مو اللي على الثلج.",
-      "hash": "89d7df4c1f765955",
-      "durationMs": 4443,
-      "bytes": 36196
-    },
-    "ar/p/habitats/scene-sea-mistake": {
-      "text": "في شي غلط في البحر! منو اللي مو مكانه هني؟",
-      "hash": "cd734b04fe56b2c4",
-      "durationMs": 3347,
-      "bytes": 27419
-    },
-    "ar/p/habitats/tf-all-on-land": {
-      "text": "كل الكائنات الحية تعيش على اليابسة.",
-      "hash": "a17f3a52a3a83a94",
-      "durationMs": 3102,
-      "bytes": 25329
-    },
-    "ar/p/habitats/tf-camel-in-water": {
-      "text": "الجمل يعيش في الماي.",
-      "hash": "e18b277c4208c243",
-      "durationMs": 2095,
-      "bytes": 17388
-    },
-    "ar/p/habitats/tf-fish-in-water": {
-      "text": "السمك من الحيوانات اللي تعيش في الماي.",
-      "hash": "388826cb03bb9be3",
-      "durationMs": 2871,
-      "bytes": 23448
-    },
-    "ar/p/habitats/tf-nest-birds": {
-      "text": "العش بيت لأنواع وايد من الطيور.",
-      "hash": "54a69b829e63cb2e",
-      "durationMs": 2927,
-      "bytes": 24075
-    },
-    "ar/p/habitats/tf-places-differ": {
-      "text": "أماكن عيش الكائنات الحية… تختلف.",
-      "hash": "7683ef7f95965b1a",
-      "durationMs": 3440,
-      "bytes": 28046
-    },
-    "ar/p/habitats/tf-rabbit-burrow": {
-      "text": "الجحور… بيوت للأرانب.",
-      "hash": "a00a5a1b5566d782",
-      "durationMs": 2880,
-      "bytes": 23657
-    },
-    "ar/p/habitats/tf-same-shelter": {
-      "text": "كل الحيوانات بيتها نفس الشي.",
-      "hash": "76484c5476cfac33",
+    "ar/o/eating-benefit-1": {
+      "text": "يكبرنا ويعطينا نشاط",
+      "hash": "5f36100e2d106e2f",
       "durationMs": 2400,
       "bytes": 19687
     },
-    "ar/p/habitats/tf-shelter-protects": {
-      "text": "المأوى يساعد الحيوانات تحمي نفسها من الخطر.",
-      "hash": "4e491fcd89f11b50",
-      "durationMs": 3946,
-      "bytes": 32225
+    "ar/o/eating-benefit-2": {
+      "text": "يمرضنا",
+      "hash": "aec0690d3dbb16c6",
+      "durationMs": 980,
+      "bytes": 8402
     },
-    "ar/p/habitats/tf-some-land-some-water": {
-      "text": "بعض الكائنات الحية تعيش على اليابسة… وبعضها في الماي.",
-      "hash": "7814d8f8c38709be",
-      "durationMs": 4757,
-      "bytes": 38704
+    "ar/o/eating-benefit-3": {
+      "text": "يتعبنا",
+      "hash": "dbac2a01241d6ff1",
+      "durationMs": 1215,
+      "bytes": 10283
     },
-    "ar/p/habitats/tf-squirrel-burrow": {
-      "text": "السنجاب يسكن في جحر تحت الأرض.",
-      "hash": "c3ee686ff7d73d5f",
-      "durationMs": 3120,
-      "bytes": 25538
+    "ar/o/edible-kind-1": {
+      "text": "طازج",
+      "hash": "155d7b9ea48daf6a",
+      "durationMs": 1088,
+      "bytes": 9238
     },
-    "ar/p/habitats/tick-land-place": {
-      "text": "مكان تعيش فيه الكائنات الحية على اليابسة… وينه؟",
-      "hash": "e5d4bc6a52a4abc7",
-      "durationMs": 4132,
-      "bytes": 33688
+    "ar/o/edible-kind-2": {
+      "text": "محفوظ",
+      "hash": "9022b169c2df0648",
+      "durationMs": 978,
+      "bytes": 8402
     },
-    "ar/p/habitats/tick-lives-in-water": {
-      "text": "كائن حي يعيش في الماي… أي واحد؟",
-      "hash": "f0df3c0d86a33428",
-      "durationMs": 3302,
-      "bytes": 27001
+    "ar/o/edible-kind-3": {
+      "text": "خربان",
+      "hash": "b7010539761c0fcd",
+      "durationMs": 989,
+      "bytes": 8402
     },
-    "ar/p/habitats/tick-lives-on-land": {
-      "text": "حيوان يعيش على اليابسة… منو هو؟",
-      "hash": "724a2b7030c1eff2",
-      "durationMs": 3193,
-      "bytes": 26165
+    "ar/o/edible-kind-4": {
+      "text": "منتهي الصلاحية",
+      "hash": "4c8edadca0cb03e8",
+      "durationMs": 1420,
+      "bytes": 11954
     },
-    "ar/p/habitats/tick-tree-group": {
-      "text": "الحيوانات اللي تسكن في الشجر… في أي مجموعة؟",
-      "hash": "f30bdb73ae7e77c2",
-      "durationMs": 3480,
-      "bytes": 28464
+    "ar/o/hearing-headphones-1": {
+      "text": "نخلي الصوت واطي",
+      "hash": "b9c6919e27d0ea2b",
+      "durationMs": 1482,
+      "bytes": 12372
     },
-    "ar/p/habitats/tick-water-place": {
-      "text": "وين المكان اللي تعيش فيه الكائنات الحية في الماي؟",
-      "hash": "1861f3b0300e4c61",
-      "durationMs": 3520,
-      "bytes": 28673
+    "ar/o/hearing-headphones-2": {
+      "text": "نعلي الصوت وايد",
+      "hash": "7f4a1107e783b401",
+      "durationMs": 2021,
+      "bytes": 16761
     },
-    "ar/p/habitats/tick-water-plant": {
-      "text": "وين النبات اللي ينبت في الماي؟",
-      "hash": "f0e99cc92c74f58c",
-      "durationMs": 2242,
-      "bytes": 18433
+    "ar/o/hearing-headphones-3": {
+      "text": "نلبسها طول اليوم",
+      "hash": "5780f7c2bb51ae7d",
+      "durationMs": 2000,
+      "bytes": 16552
     },
-    "ar/p/habitats/tick-where-lives": {
-      "text": "وين يعيش هذا الكائن الحي؟",
-      "hash": "6447667060468a51",
-      "durationMs": 2155,
-      "bytes": 17806
+    "ar/o/taste-new-food-1": {
+      "text": "نذوقه شوي شوي أول",
+      "hash": "75a8dc4ef62b8cdf",
+      "durationMs": 2098,
+      "bytes": 17388
     },
-    "ar/p/habitats/tick-which-home": {
-      "text": "أي مأوى يناسب هذا الحيوان؟",
-      "hash": "78084f77d55e1f6c",
-      "durationMs": 2571,
-      "bytes": 21149
+    "ar/o/taste-new-food-2": {
+      "text": "ناكله بسرعة",
+      "hash": "7d5498ddd2ee0afa",
+      "durationMs": 1303,
+      "bytes": 10909
     },
-    "ar/p/habitats/tick-whose-home": {
-      "text": "هذا المأوى… منو يسكن فيه؟",
-      "hash": "7293b93af2d708d0",
-      "durationMs": 2789,
-      "bytes": 22821
+    "ar/o/taste-new-food-3": {
+      "text": "نقطه",
+      "hash": "c6b362dfb28c1800",
+      "durationMs": 736,
+      "bytes": 6521
     },
-    "ar/p/habitats/word-camel-land": {
-      "text": "الجمل يعيش على… اليابسة؟ ولا الماي؟",
-      "hash": "10b4b5b3fc38ede4",
-      "durationMs": 3921,
-      "bytes": 32016
-    },
-    "ar/p/habitats/word-fish-water": {
-      "text": "الأسماك من الحيوانات اللي تعيش في… الماي؟ ولا اليابسة؟",
-      "hash": "0e7b76c0cda08bb2",
-      "durationMs": 5360,
-      "bytes": 43510
-    },
-    "ar/p/habitats/word-nest-birds": {
-      "text": "العش مأوى… للطيور؟ ولا للسمك؟",
-      "hash": "acd7ea2f8a3033b9",
-      "durationMs": 3763,
-      "bytes": 30763
-    },
-    "ar/p/habitats/word-places": {
-      "text": "أماكن عيش الحيوانات والنباتات… متشابهة؟ ولا مختلفة؟",
-      "hash": "0ce4438f1028d982",
-      "durationMs": 5093,
-      "bytes": 41212
-    },
-    "ar/p/habitats/word-squirrel-trees": {
-      "text": "السنجاب يسوي بيته في… البحر؟ ولا الشجر؟",
-      "hash": "278a74bf69ef714d",
-      "durationMs": 4338,
-      "bytes": 35360
-    },
-    "ar/p/habitats/word-survive": {
-      "text": "لكل كائن حي مأوى يحميه… ويساعده على شنو؟ البقاء؟ ولا الانتقال؟",
-      "hash": "93b152d6820b2a28",
-      "durationMs": 6676,
-      "bytes": 53959
-    },
-    "ar/p/protect/choose-burning": {
-      "text": "حرق الزبالة اللي في الصورة… يضر شنو؟",
-      "hash": "57a76d03986b3ab5",
-      "durationMs": 3067,
+    "ar/o/touch-hot-1": {
+      "text": "نلبس قفازات أو نطلب مساعدة",
+      "hash": "893eb757e1efebee",
+      "durationMs": 3068,
       "bytes": 25120
     },
-    "ar/p/protect/choose-coughing": {
-      "text": "الهوا الملوث… شنو يسوي في الإنسان؟",
-      "hash": "69ca81ae671329e4",
-      "durationMs": 3194,
-      "bytes": 26165
+    "ar/o/touch-hot-2": {
+      "text": "نلمسه بإيدنا على طول",
+      "hash": "a60eadb8b56086e5",
+      "durationMs": 1966,
+      "bytes": 16343
     },
-    "ar/p/protect/choose-dead-fish": {
-      "text": "ليش ماتت هالسمكة؟ شنو السبب؟",
-      "hash": "bba263c41e042cc8",
-      "durationMs": 2765,
-      "bytes": 22612
+    "ar/o/touch-hot-3": {
+      "text": "نضغط عليه بقوة",
+      "hash": "546475410d448e63",
+      "durationMs": 1861,
+      "bytes": 15507
     },
-    "ar/p/protect/choose-oiled-bird": {
-      "text": "السلوكيات الضارة… شلون تأثر على الحيوان؟",
-      "hash": "1561c56a06783ee7",
-      "durationMs": 3751,
-      "bytes": 30554
+    "ar/p/body/choose-top": {
+      "text": "أي جزء فوق في جسمنا؟",
+      "hash": "f92385783c203c2f",
+      "durationMs": 2070,
+      "bytes": 17179
     },
-    "ar/p/protect/choose-plants-harmed": {
-      "text": "إذا النبات تضرر… شنو يصير للكائنات الثانية؟",
-      "hash": "7441475ef03514ae",
-      "durationMs": 3848,
-      "bytes": 31389
-    },
-    "ar/p/protect/choose-turtle": {
-      "text": "ليش السلحفاة تمرض؟",
-      "hash": "897b02f33d1c6184",
-      "durationMs": 1681,
-      "bytes": 14044
-    },
-    "ar/p/protect/circle-harmful": {
-      "text": "هالمرة نحط دائرة على الصور اللي فيها سلوك يضر.",
-      "hash": "5a68b993b38c9a59",
-      "durationMs": 3960,
-      "bytes": 32225
-    },
-    "ar/p/protect/circle-protect-ways": {
-      "text": "نحط دائرة على الصور اللي نحمي فيها الأماكن اللي تعيش فيها الكائنات الحية.",
-      "hash": "6fd9c21a8df83ae8",
-      "durationMs": 5332,
-      "bytes": 43301
-    },
-    "ar/p/protect/scene-litter-desert": {
-      "text": "رحلة في البر، بس في أشياء تضر المكان. نلقى ثلاثة منها ونحط عليها دائرة.",
-      "hash": "8646f43284ced4e9",
-      "durationMs": 6329,
-      "bytes": 51243
-    },
-    "ar/p/protect/sort-sort-waste": {
-      "text": "في أي صندوق نحط هذي النفايات؟",
-      "hash": "bca492b4dad6d12f",
-      "durationMs": 2458,
-      "bytes": 20314
-    },
-    "ar/p/protect/tf-bike-air": {
-      "text": "لما نستخدم الگاري بدال السيارة، نحمي الهوا.",
-      "hash": "3a42e6400d1ed0df",
-      "durationMs": 3832,
-      "bytes": 31180
-    },
-    "ar/p/protect/tf-cutting-protects": {
-      "text": "قطع الشجر يحمي الأماكن اللي تعيش فيها الكائنات الحية.",
-      "hash": "a2ebdc26bea4ee5d",
-      "durationMs": 4246,
-      "bytes": 34524
-    },
-    "ar/p/protect/tf-park-litter": {
-      "text": "رمي الزبالة في الأماكن العامة… سلوك صح.",
-      "hash": "d39be4b879fbc72f",
-      "durationMs": 3721,
-      "bytes": 30345
-    },
-    "ar/p/protect/tf-planting": {
-      "text": "زراعة النباتات تحمي الأماكن اللي تعيش فيها الكائنات الحية من الضرر.",
-      "hash": "7794c7152de50005",
-      "durationMs": 5611,
-      "bytes": 45391
-    },
-    "ar/p/protect/tf-plants-harmed": {
-      "text": "إذا النبات تضرر… الكائنات الحية الثانية تمرض أو تموت.",
-      "hash": "94b04e284e8893d0",
-      "durationMs": 5379,
-      "bytes": 43510
-    },
-    "ar/p/protect/tf-recycling-helps": {
-      "text": "إعادة تدوير النفايات… تساعدنا.",
-      "hash": "ae3fcef09249d187",
-      "durationMs": 3080,
-      "bytes": 25120
-    },
-    "ar/p/protect/tf-smoke-harms": {
-      "text": "دخان المصانع يضر الأماكن اللي تعيش فيها الكائنات الحية.",
-      "hash": "57a5b1d8423afff7",
-      "durationMs": 4623,
-      "bytes": 37450
-    },
-    "ar/p/protect/tf-smoke-keeps": {
-      "text": "دخان المصانع يحافظ على الأماكن اللي تعيش فيها الكائنات الحية.",
-      "hash": "94dd7e242dd7c870",
-      "durationMs": 4940,
-      "bytes": 40167
-    },
-    "ar/p/protect/tf-smoke-sick": {
-      "text": "دخان المصانع يمرض الإنسان.",
-      "hash": "7a01a5c01a252a63",
-      "durationMs": 2813,
-      "bytes": 23030
-    },
-    "ar/p/protect/tf-sorting": {
-      "text": "نحمي أرضنا لما نفرز النفايات… عشان نعيد تدويرها.",
-      "hash": "eb8d9fdf0a1ea3e0",
-      "durationMs": 4536,
-      "bytes": 36823
-    },
-    "ar/p/protect/tick-clean-beach": {
-      "text": "أي شاطي نقدر نلعب ونسبح فيه؟",
-      "hash": "37b69519d760a68e",
-      "durationMs": 2537,
-      "bytes": 20940
-    },
-    "ar/p/protect/tick-dirty-air": {
-      "text": "الهوا الوصخ… شلون يضر الإنسان؟",
-      "hash": "489e440cd4e8280e",
-      "durationMs": 3280,
+    "ar/p/body/scene-arms": {
+      "text": "وين الذراعين؟ نحط دائرة على الثنين.",
+      "hash": "b1b83892220bcea8",
+      "durationMs": 3290,
       "bytes": 26792
     },
-    "ar/p/protect/tick-harm-shown": {
-      "text": "شنو السلوك الضار اللي في الصورة؟",
-      "hash": "79f3eecee2d0aa16",
-      "durationMs": 2188,
-      "bytes": 18015
+    "ar/p/body/scene-head": {
+      "text": "وين الراس؟ نحط عليه دائرة.",
+      "hash": "705ee33c4cd91311",
+      "durationMs": 2544,
+      "bytes": 20940
     },
-    "ar/p/protect/tick-harmed": {
-      "text": "أي صورة فيها ضرر صار للكائنات الحية؟",
-      "hash": "ad77526e4dc8fc7a",
-      "durationMs": 3459,
-      "bytes": 28255
+    "ar/p/body/scene-legs": {
+      "text": "وين الريلين؟ نحط عليهم دائرة.",
+      "hash": "f9e4b54eaf59b596",
+      "durationMs": 2749,
+      "bytes": 22612
     },
-    "ar/p/protect/tick-harms": {
-      "text": "أي سلوك يضر الأماكن اللي تعيش فيها الكائنات الحية؟",
-      "hash": "a0c0d23deda35972",
-      "durationMs": 4098,
-      "bytes": 33270
+    "ar/p/body/tf-belly-middle": {
+      "text": "البطن في نص جسمنا.",
+      "hash": "adf7a0a6ef1aa651",
+      "durationMs": 2009,
+      "bytes": 16552
     },
-    "ar/p/protect/tick-protects": {
-      "text": "أي سلوك يحمي الأماكن اللي تعيش فيها الكائنات الحية؟",
-      "hash": "5260a5337deb9bdc",
-      "durationMs": 3962,
+    "ar/p/body/tf-different": {
+      "text": "جسم الإنسان أجزاء مختلفة.",
+      "hash": "3dc6c0bc7983470e",
+      "durationMs": 2835,
+      "bytes": 23239
+    },
+    "ar/p/body/tf-head-bottom": {
+      "text": "الراس تحت في جسمنا.",
+      "hash": "9128e30e0448dd18",
+      "durationMs": 1820,
+      "bytes": 15089
+    },
+    "ar/p/body/tf-only-two": {
+      "text": "جسمنا بس ذراع وريل.",
+      "hash": "e968657dab2ae7f9",
+      "durationMs": 2293,
+      "bytes": 18851
+    },
+    "ar/p/body/tf-similar": {
+      "text": "جسم الإنسان أجزاء كلها نفس الشي.",
+      "hash": "541624699881dddf",
+      "durationMs": 3203,
+      "bytes": 26165
+    },
+    "ar/p/body/word-different": {
+      "text": "جسم الإنسان أجزاء متشابهة؟ ولا مختلفة؟",
+      "hash": "3df374c758cc1ef9",
+      "durationMs": 4240,
+      "bytes": 34524
+    },
+    "ar/p/eating/choose-benefit": {
+      "text": "الأكل الصحي، شنو يسوي فينا؟",
+      "hash": "8b954917e31b89df",
+      "durationMs": 2729,
+      "bytes": 22403
+    },
+    "ar/p/eating/circle-sick": {
+      "text": "الأكل غير الصحي شنو يسوي فينا؟ نحط دائرة على صوره.",
+      "hash": "c4536931a7253771",
+      "durationMs": 4646,
+      "bytes": 37659
+    },
+    "ar/p/eating/tf-fruit": {
+      "text": "الفواكه والخضار أكل صحي.",
+      "hash": "1e1adb3ce280cd8f",
+      "durationMs": 2783,
+      "bytes": 22821
+    },
+    "ar/p/eating/tf-growth": {
+      "text": "الأكل الصحي يكبرنا.",
+      "hash": "a38be1a2ac12e6d2",
+      "durationMs": 2134,
+      "bytes": 17597
+    },
+    "ar/p/eating/tf-soda": {
+      "text": "المشروبات الغازية أكل صحي.",
+      "hash": "67ce9ffb093639ac",
+      "durationMs": 2841,
+      "bytes": 23239
+    },
+    "ar/p/eating/tf-sweets-only": {
+      "text": "إذا كلنا بس حلاوة، نصير أقوى.",
+      "hash": "fd0e518095cdcc94",
+      "durationMs": 2832,
+      "bytes": 23239
+    },
+    "ar/p/eating/tick-healthy": {
+      "text": "أي أكل صحي؟",
+      "hash": "37303a59b5a3e2a9",
+      "durationMs": 1349,
+      "bytes": 11327
+    },
+    "ar/p/eating/tick-result": {
+      "text": "أي صورة تبين الأكل الصحي؟",
+      "hash": "3a1fea9b432d3619",
+      "durationMs": 2549,
+      "bytes": 20940
+    },
+    "ar/p/eating/tick-unhealthy": {
+      "text": "أي أكل مو صحي؟",
+      "hash": "080874a2eccb6bb3",
+      "durationMs": 1698,
+      "bytes": 14044
+    },
+    "ar/p/eating/word-active": {
+      "text": "الأكل الصحي يعطينا نشاط؟ ولا كسل؟",
+      "hash": "ade7a1880fc21b30",
+      "durationMs": 3482,
+      "bytes": 28464
+    },
+    "ar/p/eating/word-diseases": {
+      "text": "كثرة الأكل غير الصحي تجيب الصحة؟ ولا الأمراض؟",
+      "hash": "c07f819dfe870e76",
+      "durationMs": 4182,
+      "bytes": 34106
+    },
+    "ar/p/eating/word-soda": {
+      "text": "المشروبات الغازية صحية؟ ولا مو صحية؟",
+      "hash": "c4b1bf9bd46a6850",
+      "durationMs": 3697,
+      "bytes": 30136
+    },
+    "ar/p/edible/choose-kind": {
+      "text": "هالأكل، شنو نوعه؟",
+      "hash": "9df6efbfd4024471",
+      "durationMs": 1881,
+      "bytes": 15507
+    },
+    "ar/p/edible/circle-inedible": {
+      "text": "أي أكل خربان؟ نحط عليه دائرة.",
+      "hash": "7b485bf1ea36e0db",
+      "durationMs": 2741,
+      "bytes": 22403
+    },
+    "ar/p/edible/tf-fridge": {
+      "text": "الأكل الطازج يبيله ثلاجة عشان ما يخرب.",
+      "hash": "951c0954d7e267df",
+      "durationMs": 3509,
+      "bytes": 28673
+    },
+    "ar/p/edible/tf-kinds": {
+      "text": "الأكل الخربان نوعين: فاسد ومحفوظ.",
+      "hash": "22f9c83ca7833e61",
+      "durationMs": 3756,
+      "bytes": 30554
+    },
+    "ar/p/edible/tf-mold-expired": {
+      "text": "العفن على الأكل يعني إنه خربان.",
+      "hash": "dc92d17d9978ce42",
+      "durationMs": 3042,
+      "bytes": 24911
+    },
+    "ar/p/edible/tf-vomit": {
+      "text": "الاستفراغ والصخونة من الأكل الزين.",
+      "hash": "08ae28129d1c1462",
+      "durationMs": 3044,
+      "bytes": 24911
+    },
+    "ar/p/edible/tick-no-fridge": {
+      "text": "أي أكل ما يبيله ثلاجة؟",
+      "hash": "7385f40da83753e0",
+      "durationMs": 2367,
+      "bytes": 19478
+    },
+    "ar/p/edible/tick-preserved": {
+      "text": "أي أكل محفوظ؟",
+      "hash": "cfd34f318749bdbc",
+      "durationMs": 1465,
+      "bytes": 12372
+    },
+    "ar/p/edible/tick-sick-sign": {
+      "text": "الأكل الخربان، شنو يسوي فينا؟",
+      "hash": "e163b41037c91228",
+      "durationMs": 2840,
+      "bytes": 23239
+    },
+    "ar/p/edible/tick-spoils-fast": {
+      "text": "أي أكل يخرب بسرعة برا الثلاجة؟",
+      "hash": "8c117239a3aadea6",
+      "durationMs": 2894,
+      "bytes": 23657
+    },
+    "ar/p/edible/word-cooling": {
+      "text": "نحافظ على الأكل الطازج بالتبريد؟ ولا التسخين؟",
+      "hash": "0f84b3064725c7ac",
+      "durationMs": 3967,
       "bytes": 32225
     },
-    "ar/p/protect/word-bags": {
-      "text": "من طرق الحماية… نستخدم الأكياس القماشية؟ ولا البلاستيكية؟",
-      "hash": "40b88e4c0397db85",
-      "durationMs": 5143,
-      "bytes": 41629
+    "ar/p/edible/word-mold": {
+      "text": "الأكل الخربان يكون عليه ماي؟ ولا عفن؟",
+      "hash": "519e57486a9fa364",
+      "durationMs": 3648,
+      "bytes": 29718
     },
-    "ar/p/protect/word-bike": {
-      "text": "عشان نحمي الهوا من الدخان، نستخدم السيارات؟ ولا الگاري؟",
-      "hash": "40eb9169f08c5fcc",
-      "durationMs": 4671,
-      "bytes": 37868
+    "ar/p/edible/word-sick": {
+      "text": "الأكل الخربان يجيب الصحة؟ ولا المرض؟",
+      "hash": "b0ac812d372f4782",
+      "durationMs": 3358,
+      "bytes": 27419
     },
-    "ar/p/protect/word-bin": {
-      "text": "وين نقط الزبالة؟ في المكان المخصص لها؟ ولا في الشارع؟",
-      "hash": "16f19c62fc352415",
-      "durationMs": 4372,
-      "bytes": 35569
+    "ar/p/hearing/choose-headphones": {
+      "text": "وقت السماعات، شنو نسوي عشان نحمي الأذن؟",
+      "hash": "01a28c03433aa138",
+      "durationMs": 3464,
+      "bytes": 28255
     },
-    "ar/p/protect/word-plant": {
-      "text": "نحمي الأماكن اللي تعيش فيها الكائنات بالگاري، وبزراعة النباتات؟ ولا بقطعها؟",
-      "hash": "d7f24a8a39319798",
-      "durationMs": 6265,
-      "bytes": 50616
+    "ar/p/hearing/circle-loud": {
+      "text": "أي صوت يزعج الأذن؟ نحط عليه دائرة.",
+      "hash": "4345be7940d7e91b",
+      "durationMs": 3680,
+      "bytes": 29927
     },
-    "ar/p/protect/word-recycle": {
-      "text": "نحمي أرضنا من النفايات… بإعادة تدويرها؟ ولا برميها على الأرض؟",
-      "hash": "d131de5e5f3fcc9d",
-      "durationMs": 5491,
-      "bytes": 44555
+    "ar/p/hearing/tf-ear-organ": {
+      "text": "الأذن هي عضو السمع.",
+      "hash": "7177d2df188feb6e",
+      "durationMs": 2240,
+      "bytes": 18433
     },
-    "ar/p/protect/word-waste-harm": {
-      "text": "النفايات في الأماكن اللي تعيش فيها الكائنات الحية… تسبب لها الأمان؟ ولا الضرر؟",
-      "hash": "eaa9f6e06e9da362",
-      "durationMs": 6161,
-      "bytes": 49780
+    "ar/p/hearing/tf-hear-eye": {
+      "text": "نسمع الأصوات بالعين.",
+      "hash": "c5039c993138dd49",
+      "durationMs": 2000,
+      "bytes": 16552
+    },
+    "ar/p/hearing/tf-loud": {
+      "text": "الصوت العالي يضر الأذن.",
+      "hash": "900a55a26952a34f",
+      "durationMs": 2423,
+      "bytes": 19896
+    },
+    "ar/p/hearing/tf-smell-sounds": {
+      "text": "نعرف الأصوات بحاسة الشم.",
+      "hash": "8427de6e8bd39fa7",
+      "durationMs": 2414,
+      "bytes": 19896
+    },
+    "ar/p/hearing/tf-tissue": {
+      "text": "ننظف الأذن بمنديل.",
+      "hash": "3f3c86055b1d9bc6",
+      "durationMs": 2030,
+      "bytes": 16761
+    },
+    "ar/p/hearing/tick-good": {
+      "text": "أي سلوك يحمي الأذن؟",
+      "hash": "65e49f59ce99d956",
+      "durationMs": 2105,
+      "bytes": 17388
+    },
+    "ar/p/hearing/tick-harm": {
+      "text": "أي سلوك يضر الأذن؟",
+      "hash": "8c63c1e6392893ff",
+      "durationMs": 2183,
+      "bytes": 18015
+    },
+    "ar/p/hearing/tick-makes-sound": {
+      "text": "أي شي نسمع صوته؟",
+      "hash": "25db167630e81a97",
+      "durationMs": 1920,
+      "bytes": 15925
+    },
+    "ar/p/hearing/tick-organ": {
+      "text": "أي عضو نسمع فيه؟",
+      "hash": "3e4d3e07799792e0",
+      "durationMs": 1769,
+      "bytes": 14671
+    },
+    "ar/p/hearing/word-organ": {
+      "text": "عضو السمع اسمه العين؟ ولا الأذن؟",
+      "hash": "4a80ce3593bfee0e",
+      "durationMs": 3542,
+      "bytes": 28882
+    },
+    "ar/p/sight/circle-harms": {
+      "text": "شنو اللي يضر العين؟ نحط دائرة عليه.",
+      "hash": "1ea0169623369c1a",
+      "durationMs": 2961,
+      "bytes": 24284
+    },
+    "ar/p/sight/tf-eye-organ": {
+      "text": "العين هي عضو البصر.",
+      "hash": "3297c2547a04b43e",
+      "durationMs": 2240,
+      "bytes": 18433
+    },
+    "ar/p/sight/tf-mouth": {
+      "text": "نشوف بالفم.",
+      "hash": "782e0e58110856c2",
+      "durationMs": 1290,
+      "bytes": 10909
+    },
+    "ar/p/sight/tf-see-nose": {
+      "text": "نشوف الأشياء بالخشم.",
+      "hash": "d5529ad84033bad3",
+      "durationMs": 1984,
+      "bytes": 16343
+    },
+    "ar/p/sight/tf-sunglasses": {
+      "text": "النظارة الشمسية تحمي العين.",
+      "hash": "ccdd34a11ca0ecb0",
+      "durationMs": 2520,
+      "bytes": 20732
+    },
+    "ar/p/sight/tf-tablet-close": {
+      "text": "لازم الآيباد يكون لاصق بعيوننا.",
+      "hash": "1c3628db1d10c3cd",
+      "durationMs": 2936,
+      "bytes": 24075
+    },
+    "ar/p/sight/tick-good": {
+      "text": "أي سلوك يحمي العين؟",
+      "hash": "80fef2772e1546e0",
+      "durationMs": 2240,
+      "bytes": 18433
+    },
+    "ar/p/sight/tick-harm": {
+      "text": "أي سلوك يضر العين؟",
+      "hash": "fb8750c8064c3af3",
+      "durationMs": 2083,
+      "bytes": 17179
+    },
+    "ar/p/sight/tick-organ": {
+      "text": "أي عضو نشوف فيه؟",
+      "hash": "6779a8b7a7456f21",
+      "durationMs": 1789,
+      "bytes": 14880
+    },
+    "ar/p/sight/word-screens": {
+      "text": "القرب من الشاشات يضر العين؟ ولا ينفعها؟",
+      "hash": "79cf5e82a3596098",
+      "durationMs": 3727,
+      "bytes": 30345
+    },
+    "ar/p/sight/word-sense": {
+      "text": "نشوف الأشياء بحاسة السمع؟ ولا البصر؟",
+      "hash": "4e6fc6c0591342b2",
+      "durationMs": 3398,
+      "bytes": 27837
+    },
+    "ar/p/smell/tf-danger": {
+      "text": "الروايح الخطرة تضر الخشم.",
+      "hash": "36649e05d015e717",
+      "durationMs": 2654,
+      "bytes": 21776
+    },
+    "ar/p/smell/tf-nose-hearing": {
+      "text": "الخشم هو عضو السمع.",
+      "hash": "678bcd0e3a0d5829",
+      "durationMs": 2240,
+      "bytes": 18433
+    },
+    "ar/p/smell/tf-smell-helps": {
+      "text": "حاسة الشم تعرفنا على الروايح.",
+      "hash": "fee01c38a0441fda",
+      "durationMs": 3097,
+      "bytes": 25329
+    },
+    "ar/p/smell/tf-smell-nose": {
+      "text": "نشم الأشياء بالخشم.",
+      "hash": "28fde321e99a8bb8",
+      "durationMs": 2000,
+      "bytes": 16552
+    },
+    "ar/p/smell/tick-good": {
+      "text": "أي سلوك يحمي الخشم؟",
+      "hash": "022d211121e3ecb9",
+      "durationMs": 2102,
+      "bytes": 17388
+    },
+    "ar/p/smell/tick-harm": {
+      "text": "أي سلوك يضر الخشم؟",
+      "hash": "7af4ee254449bc94",
+      "durationMs": 2183,
+      "bytes": 18015
+    },
+    "ar/p/smell/tick-mask": {
+      "text": "شنو يحمي الخشم من الغبار؟",
+      "hash": "7e66d67b56391b78",
+      "durationMs": 2320,
+      "bytes": 19060
+    },
+    "ar/p/smell/tick-nice": {
+      "text": "أي ريحة حلوة؟",
+      "hash": "2f39e27401293f3c",
+      "durationMs": 1302,
+      "bytes": 10909
+    },
+    "ar/p/smell/tick-organ": {
+      "text": "أي عضو نشم فيه؟",
+      "hash": "f25832017794d1c8",
+      "durationMs": 2000,
+      "bytes": 16552
+    },
+    "ar/p/smell/word-sense": {
+      "text": "نعرف الروايح بحاسة الشم؟ ولا السمع؟",
+      "hash": "b34e3084d51154d7",
+      "durationMs": 3399,
+      "bytes": 27837
+    },
+    "ar/p/smell/word-smoke": {
+      "text": "دخان السيارات يضر الخشم؟ ولا ينفعه؟",
+      "hash": "132919627d09e67d",
+      "durationMs": 3653,
+      "bytes": 29718
+    },
+    "ar/p/taste/choose-new-food": {
+      "text": "إذا جربنا أكل يديد، شنو الصح؟",
+      "hash": "20a6fb4aca289101",
+      "durationMs": 2771,
+      "bytes": 22821
+    },
+    "ar/p/taste/tf-cold": {
+      "text": "نحمي اللسان إذا ما كلنا الأكل البارد.",
+      "hash": "b58af0db3f8f330d",
+      "durationMs": 3176,
+      "bytes": 25956
+    },
+    "ar/p/taste/tf-differ": {
+      "text": "طعم الأكل يختلف.",
+      "hash": "9b87c0b555b49d10",
+      "durationMs": 1837,
+      "bytes": 15298
+    },
+    "ar/p/taste/tf-nose": {
+      "text": "نذوق الأكل بالخشم.",
+      "hash": "54e793e725dc443e",
+      "durationMs": 1800,
+      "bytes": 14880
+    },
+    "ar/p/taste/tf-tongue": {
+      "text": "اللسان هو عضو التذوق.",
+      "hash": "70625f4b821d8e1b",
+      "durationMs": 2480,
+      "bytes": 20314
+    },
+    "ar/p/taste/tick-bitter": {
+      "text": "أي شي طعمه مر؟",
+      "hash": "35c276db84c6aee8",
+      "durationMs": 1604,
+      "bytes": 13417
+    },
+    "ar/p/taste/tick-harm": {
+      "text": "أي سلوك يضر اللسان؟",
+      "hash": "14fe2a286d7e02d2",
+      "durationMs": 2187,
+      "bytes": 18015
+    },
+    "ar/p/taste/tick-organ": {
+      "text": "أي عضو نذوق فيه؟",
+      "hash": "5555f2cf4b19109f",
+      "durationMs": 1958,
+      "bytes": 16134
+    },
+    "ar/p/taste/tick-salty": {
+      "text": "أي أكل طعمه مالح؟",
+      "hash": "09b77485dd917638",
+      "durationMs": 1875,
+      "bytes": 15507
+    },
+    "ar/p/taste/tick-sour": {
+      "text": "أي أكل طعمه حامض؟",
+      "hash": "3c66e0e6788a551c",
+      "durationMs": 1932,
+      "bytes": 15925
+    },
+    "ar/p/taste/tick-sweet": {
+      "text": "أي أكل طعمه حلو؟",
+      "hash": "df90116f90b0903b",
+      "durationMs": 1656,
+      "bytes": 13835
+    },
+    "ar/p/taste/word-hot": {
+      "text": "نحمي اللسان من الأكل البارد؟ ولا الحار وايد؟",
+      "hash": "df57c92bfb8689be",
+      "durationMs": 3715,
+      "bytes": 30345
+    },
+    "ar/p/touch/choose-hot": {
+      "text": "إذا نبي نلمس شي حار، شنو نسوي؟",
+      "hash": "2c806907488ba442",
+      "durationMs": 2892,
+      "bytes": 23657
+    },
+    "ar/p/touch/tf-eye-touch": {
+      "text": "العين هي عضو اللمس.",
+      "hash": "f250e8646027fbc4",
+      "durationMs": 2145,
+      "bytes": 17806
+    },
+    "ar/p/touch/tf-hand": {
+      "text": "نلمس الأشياء بإيدنا.",
+      "hash": "494a8bb98a905a57",
+      "durationMs": 1934,
+      "bytes": 16134
+    },
+    "ar/p/touch/tf-mitts": {
+      "text": "القفازات تحمي إيدنا من الحار.",
+      "hash": "6ad500445f1e4f5e",
+      "durationMs": 2704,
+      "bytes": 22194
+    },
+    "ar/p/touch/tf-rock": {
+      "text": "الصخر ملمسه قاسي.",
+      "hash": "ef85f21cf35201d1",
+      "durationMs": 2047,
+      "bytes": 16970
+    },
+    "ar/p/touch/tf-same": {
+      "text": "كل الأشياء ملمسها نفس الشي.",
+      "hash": "eb9fec5adaa0e6c2",
+      "durationMs": 2579,
+      "bytes": 21149
+    },
+    "ar/p/touch/tick-harm": {
+      "text": "أي سلوك يضر اليد؟",
+      "hash": "dee4d8f15bde5650",
+      "durationMs": 2065,
+      "bytes": 17179
+    },
+    "ar/p/touch/tick-organ": {
+      "text": "أي عضو نلمس فيه؟",
+      "hash": "5168ece02e27f166",
+      "durationMs": 1867,
+      "bytes": 15507
+    },
+    "ar/p/touch/tick-rough": {
+      "text": "أي شي ملمسه خشن؟",
+      "hash": "8d4fd9b58714f984",
+      "durationMs": 2080,
+      "bytes": 17179
+    },
+    "ar/p/touch/tick-soft": {
+      "text": "أي شي ملمسه ناعم؟",
+      "hash": "c21c887c95eb5e6a",
+      "durationMs": 2103,
+      "bytes": 17388
+    },
+    "ar/p/touch/tick-squishy": {
+      "text": "أي شي ملمسه طري؟",
+      "hash": "9a5904c24238fe61",
+      "durationMs": 1856,
+      "bytes": 15507
+    },
+    "ar/p/touch/word-soap": {
+      "text": "نغسل ايدينا بالماي والزيت؟ ولا الصابون؟",
+      "hash": "34d7b13f46f5c316",
+      "durationMs": 3826,
+      "bytes": 31180
     },
     "ar/q/choose-1": {
       "text": "نطالع الصورة… ونختار الجواب المناسب.",
@@ -913,16 +691,16 @@
       "bytes": 28882
     },
     "ar/q/choose-2": {
-      "text": "الصورة فيها سالفة… شنو الجواب الصح؟",
-      "hash": "060ddf69363ed4ad",
-      "durationMs": 3394,
-      "bytes": 27628
+      "text": "شنو الجواب الصح حسب الصورة؟",
+      "hash": "a51e84cfe3dea5bf",
+      "durationMs": 2424,
+      "bytes": 19896
     },
     "ar/q/choose-3": {
-      "text": "نسمع السؤال زين… وبعدين نختار من الدواير.",
-      "hash": "da6147ff727759e9",
-      "durationMs": 4118,
-      "bytes": 33479
+      "text": "نسمع السؤال زين ونختار من الدواير.",
+      "hash": "e0e04b1cf40e4440",
+      "durationMs": 3191,
+      "bytes": 26165
     },
     "ar/q/circle-1": {
       "text": "يمكن أكثر من صورة صح، نحط دائرة عليهم كلهم.",
@@ -941,60 +719,6 @@
       "hash": "dd1b52bfbef89fae",
       "durationMs": 4276,
       "bytes": 34733
-    },
-    "ar/q/color-1": {
-      "text": "وقت التلوين! اللي يعيش على اليابسة برتقالي… واللي يعيش في الماي أزرق.",
-      "hash": "927eb483858519c2",
-      "durationMs": 6303,
-      "bytes": 51034
-    },
-    "ar/q/color-2": {
-      "text": "البرتقالي لليابسة… والأزرق للماي. يلا نلون!",
-      "hash": "712a62e8cb7ee829",
-      "durationMs": 4573,
-      "bytes": 37241
-    },
-    "ar/q/color-3": {
-      "text": "نلون كل كائن حي حسب مكانه… البرتقالي لليابسة، والأزرق للماي.",
-      "hash": "d7d586617f56f87c",
-      "durationMs": 5961,
-      "bytes": 48317
-    },
-    "ar/q/cross-1": {
-      "text": "نحط علامة خطأ على الصور اللي فيها ضرر.",
-      "hash": "a7e675ed923ca275",
-      "durationMs": 3148,
-      "bytes": 25747
-    },
-    "ar/q/cross-2": {
-      "text": "وين الضرر؟ صورته تاخذ علامة خطأ.",
-      "hash": "3e82934b33b8eaae",
-      "durationMs": 3293,
-      "bytes": 27001
-    },
-    "ar/q/cross-3": {
-      "text": "نطالع كل صورة… إذا فيها ضرر نحط عليها خطأ.",
-      "hash": "fae5e61a663963c4",
-      "durationMs": 4181,
-      "bytes": 34106
-    },
-    "ar/q/homes-1": {
-      "text": "كل حيوان له بيت… نحط رقم الحيوان على مأواه.",
-      "hash": "449e26829ea7570e",
-      "durationMs": 4420,
-      "bytes": 35987
-    },
-    "ar/q/homes-2": {
-      "text": "وين يسكن كل حيوان؟ نكتب رقمه تحت بيته.",
-      "hash": "e3166105ba9726ce",
-      "durationMs": 3924,
-      "bytes": 32016
-    },
-    "ar/q/homes-3": {
-      "text": "نرجع كل حيوان لمأواه… بالأرقام.",
-      "hash": "f1d27d47c9254508",
-      "durationMs": 3401,
-      "bytes": 27837
     },
     "ar/q/number-1": {
       "text": "في الصورة دواير فاضية… نحط في كل وحدة رقمها.",
@@ -1031,24 +755,6 @@
       "hash": "b95a3839e869bb6a",
       "durationMs": 4105,
       "bytes": 33479
-    },
-    "ar/q/sort-1": {
-      "text": "كل نوع نفايات له صندوق… وين نحط هذا؟",
-      "hash": "ea5ebdf5646ae996",
-      "durationMs": 3841,
-      "bytes": 31389
-    },
-    "ar/q/sort-2": {
-      "text": "نطالع اللي مكتوب على الصناديق… ونختار الصندوق الصح.",
-      "hash": "ef84763a4eeaee6f",
-      "durationMs": 4398,
-      "bytes": 35778
-    },
-    "ar/q/sort-3": {
-      "text": "نحط الورق بصندوق، والبلاستيك بصندوق، والأكل بصندوق.",
-      "hash": "1248df515c1ecfbc",
-      "durationMs": 5053,
-      "bytes": 41003
     },
     "ar/q/table-1": {
       "text": "كل جملة لها صورة… ندور رقمها ونكتبه جدامها.",
@@ -1122,131 +828,107 @@
       "durationMs": 2861,
       "bytes": 23448
     },
-    "ar/r/habitats-homes-1": {
-      "text": "حيوان بيته الصخور اللي في البحر.",
-      "hash": "eb7981cf1d4429eb",
-      "durationMs": 2662,
-      "bytes": 21776
+    "ar/r/body-labels-1": {
+      "text": "رقم واحد، الراس.",
+      "hash": "faad0759d3ab139a",
+      "durationMs": 2101,
+      "bytes": 17388
     },
-    "ar/r/habitats-homes-2": {
-      "text": "حيوان بيته في الشجر.",
-      "hash": "2087bf47b248295c",
-      "durationMs": 1974,
-      "bytes": 16343
+    "ar/r/body-labels-2": {
+      "text": "رقم اثنين، الذراع.",
+      "hash": "fb46b656ee1958e4",
+      "durationMs": 2141,
+      "bytes": 17597
     },
-    "ar/r/habitats-homes-3": {
-      "text": "حيوان بيته جحر في الأرض.",
-      "hash": "64be6c104ab46a18",
-      "durationMs": 2688,
-      "bytes": 21985
-    },
-    "ar/r/habitats-homes-4": {
-      "text": "حيوان يبني عشه فوق الشجرة.",
-      "hash": "8a34cb4568c689c3",
-      "durationMs": 2811,
-      "bytes": 23030
-    },
-    "ar/r/habitats-land-water-1": {
-      "text": "حيوان يعيش في الماي.",
-      "hash": "22c14b0cdf393482",
-      "durationMs": 1887,
-      "bytes": 15716
-    },
-    "ar/r/habitats-land-water-2": {
-      "text": "حيوان يعيش على اليابسة.",
-      "hash": "67d40f2319c1005b",
-      "durationMs": 2213,
-      "bytes": 18224
-    },
-    "ar/r/habitats-land-water-3": {
-      "text": "نبات ينبت في الماي.",
-      "hash": "5b2f399c25c8e023",
-      "durationMs": 2172,
-      "bytes": 18015
-    },
-    "ar/r/habitats-land-water-4": {
-      "text": "نبات ينبت على اليابسة.",
-      "hash": "eaeb46f94002f086",
-      "durationMs": 2561,
-      "bytes": 21149
-    },
-    "ar/r/protect-harm-places-1": {
-      "text": "رقم واحد… أضرار التربة.",
-      "hash": "6f12164145edd44e",
-      "durationMs": 2714,
-      "bytes": 22194
-    },
-    "ar/r/protect-harm-places-2": {
-      "text": "رقم اثنين… أضرار الهوا.",
-      "hash": "7855a3bb7c69d18e",
-      "durationMs": 2535,
-      "bytes": 20940
-    },
-    "ar/r/protect-harm-places-3": {
-      "text": "رقم ثلاثة… أضرار الماي.",
-      "hash": "20c7ea9372f42a6b",
-      "durationMs": 2663,
-      "bytes": 21776
-    },
-    "ar/r/protect-harms-1": {
-      "text": "سلوك يضر الهوا.",
-      "hash": "7ad12505a5377c61",
-      "durationMs": 1934,
-      "bytes": 16134
-    },
-    "ar/r/protect-harms-2": {
-      "text": "سلوك يضر الماي.",
-      "hash": "41bf67df6a6fc9b0",
-      "durationMs": 1896,
-      "bytes": 15716
-    },
-    "ar/r/protect-harms-3": {
-      "text": "سلوك يضر النباتات.",
-      "hash": "937d266600ba2639",
-      "durationMs": 2160,
+    "ar/r/body-labels-3": {
+      "text": "رقم ثلاثة، الريل.",
+      "hash": "0be22de7b094d8f0",
+      "durationMs": 2165,
       "bytes": 17806
     },
-    "ar/r/protect-harms-4": {
-      "text": "سلوك يضر الأماكن العامة.",
-      "hash": "a1c65126cdfdde56",
-      "durationMs": 2480,
-      "bytes": 20314
+    "ar/r/body-labels-belly-1": {
+      "text": "رقم واحد، البطن.",
+      "hash": "84ac35f7adb2aa60",
+      "durationMs": 2097,
+      "bytes": 17388
     },
-    "ar/r/protect-protect-ways-1": {
-      "text": "نزرع النباتات.",
-      "hash": "e44d93e04c1c5597",
-      "durationMs": 1533,
-      "bytes": 12790
+    "ar/r/body-labels-belly-2": {
+      "text": "رقم اثنين، الراس.",
+      "hash": "ee20721b2c7192ee",
+      "durationMs": 2117,
+      "bytes": 17597
     },
-    "ar/r/protect-protect-ways-2": {
-      "text": "نقط الزبالة في مكانها.",
-      "hash": "f1e7fcca1ad79668",
-      "durationMs": 2080,
-      "bytes": 17179
+    "ar/r/body-labels-belly-3": {
+      "text": "رقم ثلاثة، الذراع.",
+      "hash": "07d8bdae0802883d",
+      "durationMs": 2246,
+      "bytes": 18433
     },
-    "ar/r/protect-protect-ways-3": {
-      "text": "نستخدم أكياس القماش.",
-      "hash": "8833edaa544bebb5",
-      "durationMs": 2080,
-      "bytes": 17179
+    "ar/r/taste-tastes-1": {
+      "text": "طعمه حلو.",
+      "hash": "cf019ca260348f0e",
+      "durationMs": 1037,
+      "bytes": 8820
     },
-    "ar/r/protect-protect-ways-4": {
-      "text": "نستخدم الگاري.",
-      "hash": "9acfa7f15a6c9e79",
-      "durationMs": 1659,
+    "ar/r/taste-tastes-2": {
+      "text": "طعمه مر.",
+      "hash": "af26f12dbaf4ead9",
+      "durationMs": 1326,
+      "bytes": 11118
+    },
+    "ar/r/taste-tastes-3": {
+      "text": "طعمه حامض.",
+      "hash": "0d48e0f534fb74c4",
+      "durationMs": 1440,
+      "bytes": 12163
+    },
+    "ar/r/taste-tastes-4": {
+      "text": "طعمه مالح.",
+      "hash": "0d8716290c09340a",
+      "durationMs": 1315,
+      "bytes": 11118
+    },
+    "ar/r/touch-textures-1": {
+      "text": "شي ملمسه ناعم.",
+      "hash": "196caa6bd32d60b2",
+      "durationMs": 1945,
+      "bytes": 16134
+    },
+    "ar/r/touch-textures-2": {
+      "text": "شي ملمسه خشن.",
+      "hash": "c5ace6dce2233714",
+      "durationMs": 1768,
+      "bytes": 14671
+    },
+    "ar/r/touch-textures-3": {
+      "text": "شي ملمسه طري.",
+      "hash": "0892a894adf02a64",
+      "durationMs": 1650,
       "bytes": 13835
     },
-    "ar/r/protect-protect-ways-5": {
-      "text": "نفرز النفايات عشان نعيد تدويرها.",
-      "hash": "2d55964507a6278b",
-      "durationMs": 2794,
-      "bytes": 22821
+    "ar/r/touch-textures-4": {
+      "text": "شي ملمسه قاسي.",
+      "hash": "3dfc68d34664ff3d",
+      "durationMs": 1795,
+      "bytes": 14880
+    },
+    "ar/r/touch-textures-5": {
+      "text": "شي بارد وايد.",
+      "hash": "b3dab39cb34035dd",
+      "durationMs": 2036,
+      "bytes": 16761
+    },
+    "ar/r/touch-textures-6": {
+      "text": "شي حار وايد.",
+      "hash": "af22d7795965961b",
+      "durationMs": 2080,
+      "bytes": 17179
     },
     "ar/ui/board-wrong-1": {
-      "text": "لا مو هذا… نجرب غيره.",
-      "hash": "0b988c8cb0f4060d",
-      "durationMs": 2800,
-      "bytes": 23030
+      "text": "نجرب رقم غيره!",
+      "hash": "1825b914cb26fe39",
+      "durationMs": 1550,
+      "bytes": 12999
     },
     "ar/ui/board-wrong-2": {
       "text": "مو هني مكانه!",
@@ -1368,35 +1050,17 @@
       "durationMs": 1479,
       "bytes": 12372
     },
-    "ar/ui/cheer-color-1": {
-      "text": "ألوان حلوة… وكلها صح!",
-      "hash": "4d94d8a6ac53edc0",
-      "durationMs": 2758,
-      "bytes": 22612
+    "ar/ui/cheer-food-1": {
+      "text": "أكل صحي وجواب صحي!",
+      "hash": "2d6f36d11b8c4b42",
+      "durationMs": 2439,
+      "bytes": 20105
     },
-    "ar/ui/cheer-habitats-1": {
-      "text": "عرفنا وين يعيش!",
-      "hash": "ef11cd24fca8ab6e",
-      "durationMs": 1680,
-      "bytes": 14044
-    },
-    "ar/ui/cheer-habitats-2": {
-      "text": "حتى السمك فرحان!",
-      "hash": "f4a8ab6e0df4b0e7",
-      "durationMs": 1760,
-      "bytes": 14671
-    },
-    "ar/ui/cheer-homes-1": {
-      "text": "كل حيوان رجع بيته!",
-      "hash": "2b3309c929203e53",
-      "durationMs": 2096,
-      "bytes": 17388
-    },
-    "ar/ui/cheer-homes-2": {
-      "text": "البيوت كلها صح!",
-      "hash": "757ee8074e9a9a35",
-      "durationMs": 2024,
-      "bytes": 16761
+    "ar/ui/cheer-food-2": {
+      "text": "جذي نختار أكلنا صح!",
+      "hash": "fb4edf3ed610f35a",
+      "durationMs": 2400,
+      "bytes": 19687
     },
     "ar/ui/cheer-numbers-1": {
       "text": "الأرقام كلها بمكانها!",
@@ -1410,24 +1074,6 @@
       "durationMs": 1760,
       "bytes": 14671
     },
-    "ar/ui/cheer-protect-1": {
-      "text": "الأرض تقول: شكرا!",
-      "hash": "6cf7b95089fee57c",
-      "durationMs": 2320,
-      "bytes": 19060
-    },
-    "ar/ui/cheer-protect-2": {
-      "text": "البحر صار أنظف!",
-      "hash": "69a5d2a78f82b08a",
-      "durationMs": 1808,
-      "bytes": 15089
-    },
-    "ar/ui/cheer-protect-3": {
-      "text": "جذي نحمي بيئتنا!",
-      "hash": "eb9cb27ee8b4e4fe",
-      "durationMs": 1858,
-      "bytes": 15507
-    },
     "ar/ui/cheer-scene-1": {
       "text": "عيون صقر!",
       "hash": "c528f5eaf56a4801",
@@ -1439,6 +1085,18 @@
       "hash": "4275be8b0cb73b58",
       "durationMs": 1207,
       "bytes": 10283
+    },
+    "ar/ui/cheer-senses-1": {
+      "text": "حواسنا الخمس شغالة!",
+      "hash": "8539f8e441099759",
+      "durationMs": 2146,
+      "bytes": 17806
+    },
+    "ar/ui/cheer-senses-2": {
+      "text": "جسمنا نعرفه زين!",
+      "hash": "db04d296f951e4af",
+      "durationMs": 2080,
+      "bytes": 17179
     },
     "ar/ui/done-good-1": {
       "text": "زين ما سوينا! ومرة ثانية نصير أحسن.",
@@ -1459,10 +1117,10 @@
       "bytes": 30345
     },
     "ar/ui/done-great-2": {
-      "text": "كل النجوم! البر والبحر فرحانين.",
-      "hash": "a2d177407c129759",
-      "durationMs": 3572,
-      "bytes": 29091
+      "text": "كل النجوم! حواسنا كلها فرحانة.",
+      "hash": "f84ba2bc68e552af",
+      "durationMs": 3367,
+      "bytes": 27419
     },
     "ar/ui/girls/cheer-1": {
       "text": "يا بطلة!",
@@ -1489,10 +1147,10 @@
       "bytes": 14671
     },
     "ar/ui/retry-1": {
-      "text": "ما عليه، الغلط يعلمنا.",
-      "hash": "0113e5b1d3e07051",
-      "durationMs": 2339,
-      "bytes": 19269
+      "text": "الغلط يعلمنا!",
+      "hash": "776aca551cf8975d",
+      "durationMs": 1920,
+      "bytes": 15925
     },
     "ar/ui/retry-2": {
       "text": "قربنا وايد! هذا هو الصح.",
@@ -1501,10 +1159,10 @@
       "bytes": 23030
     },
     "ar/ui/retry-3": {
-      "text": "هالمرة لا… بس الحين عرفناها.",
-      "hash": "64d9d781b1561555",
-      "durationMs": 2998,
-      "bytes": 24493
+      "text": "الحين عرفناها صح!",
+      "hash": "75f01b5cf4df37aa",
+      "durationMs": 1899,
+      "bytes": 15716
     },
     "ar/ui/retry-4": {
       "text": "عادي، حتى العلماء يغلطون!",
@@ -1513,10 +1171,10 @@
       "bytes": 20523
     },
     "ar/ui/retry-5": {
-      "text": "شوي شوي… ونصير أشطر.",
-      "hash": "623a6c3957a2fefe",
-      "durationMs": 2911,
-      "bytes": 23866
+      "text": "شوي شوي ونصير أشطر.",
+      "hash": "b2db73b5ce7225ec",
+      "durationMs": 2338,
+      "bytes": 19269
     },
     "ar/ui/retry-6": {
       "text": "المحاولة حلوة… والصح هذا.",
@@ -1585,22 +1243,22 @@
       "bytes": 34524
     },
     "ar/ui/welcome-1": {
-      "text": "حياكم! اليوم بنعرف وين تعيش الكائنات الحية… وشلون نحميها.",
-      "hash": "6ad993ea61e2f8d1",
-      "durationMs": 5520,
-      "bytes": 44764
+      "text": "حياكم! اليوم بنتعرف على جسمنا وحواسنا الخمس.",
+      "hash": "c0312b2986653a7a",
+      "durationMs": 4604,
+      "bytes": 37450
     },
     "ar/ui/welcome-2": {
-      "text": "أهلا وسهلا! من البحر للبر… يلا نستكشف.",
-      "hash": "d7ec1297787a09fb",
-      "durationMs": 4360,
-      "bytes": 35360
+      "text": "أهلا وسهلا! نشوف، ونسمع، ونشم، ونلمس، ونذوق. يلا نبدأ!",
+      "hash": "c4392aee202a7296",
+      "durationMs": 6641,
+      "bytes": 53750
     },
     "ar/ui/welcome-3": {
-      "text": "مستعدين؟ البر والبحر ينطرونا!",
-      "hash": "1671a7827feb7405",
-      "durationMs": 3328,
-      "bytes": 27210
+      "text": "مستعدين؟ جسمنا وأكلنا ينطرونا!",
+      "hash": "8792c20986e32d99",
+      "durationMs": 3311,
+      "bytes": 27001
     }
   }
 }

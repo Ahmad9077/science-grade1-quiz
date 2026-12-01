@@ -1,20 +1,24 @@
-// Content for «علوم» — the second Grade 1 science test (book part two, chapter three
-// «المواطن الطبيعية»). The school's card names two lessons:
-//   habitats — «أين تعيش الكائنات الحية؟» (book pages 12–18)
-//   protect  — «كيف نحمي أماكن عيش الكائنات الحية؟» (book pages 19–25)
-// and the chapter's end questions (pages 27–28) are shared between them.
+// Content for «علوم» — the third Grade 1 science test (Tuesday 8 December 2026): the book's part two,
+// unit two «جسم الإنسان», chapter one «الحواس الخمس» (pages 32–67). The school's card names eight lessons:
+//   body    — «ما أجزاء جسم الإنسان؟» (pages 32–34)
+//   sight   — «كيف نرى الأشياء؟» (pages 35–38)
+//   hearing — «كيف نسمع الأصوات؟» (pages 39–42)
+//   smell   — «كيف تساعدنا حاسة الشم؟» (pages 43–46)
+//   touch   — «كيف نكتشف الأشياء بحاسة اللمس؟» (pages 47–51)
+//   taste   — «كيف نعرف طعم الأشياء؟» (pages 52–56)
+//   eating  — «ماذا نأكل؟» (pages 57–60)
+//   edible  — «ما الأطعمة الصالحة للأكل؟» (pages 61–64)
 //
 // The questions copy the styles of the Ministry's question bank for this term (بنك الأسئلة،
-// العلوم، الصف الأول، 2026-2027, pages 23–25) and of the book's own evaluations: ✓ in the box,
-// ✓/✗ sentences, the numbers table, sorting animals by their home with numbers, «حوّط الكلمة»,
-// circling in a picture, numbers on a picture, colouring by habitat, ✗ on harmful pictures.
-// Each question shows the paper's own instruction line, so a first grader learns to recognise it.
-// Pictures are the book's illustrations (public/pics/), cropped from the Ministry's copy, which
-// carries no answers. Screen text has no diacritics (family preference).
+// العلوم، الصف الأول، 2026-2027, pages 29–42) and of the book's own evaluations: ✓ in the box,
+// ✓/✗ sentences, the numbers table, sorting by numbers, «حوّط الكلمة», labels and circles on the
+// body drawing, circling pictures. Each question shows the paper's own instruction line.
+// Pictures are the book's photos and the bank's drawings (public/pics/); small objects and foods
+// are drawn as pictures (emoji). Screen text has no diacritics (family preference).
 //
-// Narration: Maryam Essa (Kuwaiti), in Kuwaiti dialect. Every moment has several lines written
-// for this quiz only (5 November 2026); a round deals them out of a shuffled deck, so nothing is
-// said twice running (src/domain/variety.ts). Lines that both copies share never speak to a girl
+// Narration: Maryam Essa (Kuwaiti), in Kuwaiti dialect, written for this test (1 December 2026),
+// without «…» pauses (they were read as sighs). The moments' lines (cheers, kind words) are the
+// ones recorded for this quiz in November. Lines that both copies share never speak to a girl
 // or a boy; the few that do are recorded twice (`ar/ui/girls/…`, `ar/ui/boys/…`).
 // Question keys are permanent Hub ids: never rename or reuse one.
 // This file is self-contained so Node scripts can import it directly.
@@ -28,7 +32,7 @@ export const AUDIENCES: Record<Audience, { quizId: string; title: string }> = {
   boys: { quizId: 'science-grade1-boys', title: 'علوم - أولاد' },
 }
 
-export type TopicId = 'habitats' | 'protect'
+export type TopicId = 'body' | 'sight' | 'hearing' | 'smell' | 'touch' | 'taste' | 'eating' | 'edible'
 
 /** How the child answers: one choice, circling pictures, colouring, numbers in rows, or a picture. */
 export type QuestionKind = 'pick' | 'circle' | 'color' | 'rows' | 'scene'
@@ -52,93 +56,137 @@ const DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩']
 export const A = (value: number) => String(value).replace(/\d/g, (d) => DIGITS[Number(d)]!)
 
 // ── The book's pictures ───────────────────────────────────────────────────
-/** Cropped from the book (scripts/crop-pictures.py); the name is what the picture shows. */
+/** Cropped from the book and the question bank (scripts/crop-pictures.py); the name is what the picture shows. */
 export const PICS = {
-  // Lesson 1
-  'line-octopus': 'أخطبوط',
-  'line-fish': 'سمكة',
-  'line-lizard': 'سحلية',
-  'line-palm': 'نخلة',
-  'line-camel': 'جمل',
-  'line-coral': 'مرجان',
-  desert: 'الصحراء',
-  sea: 'البحر',
-  forest: 'الغابة',
-  'desert-life': 'الصحراء',
-  'polar-life': 'المناطق الثلجية',
-  savanna: 'السهول',
-  reef: 'الشعاب المرجانية',
-  fish: 'سمكة',
-  squirrel: 'سنجاب',
-  bird: 'عصفور',
-  rabbit: 'أرنب',
-  nest: 'عش',
-  burrow: 'جحر',
-  'coral-home': 'صخور في البحر',
-  'tree-hole': 'فتحة في شجرة',
-  'sea-rocks': 'صخور البحر',
-  'rabbit-burrow': 'أرنب في جحره',
-  'bird-nest': 'عصفور في عشه',
-  'fennec-burrow': 'الحصني في جحره',
-  'squirrel-tree': 'سنجاب في شجرة',
-  'lost-home': 'حيوانات فقدت مأواها',
-  'sand-burrow': 'جحر',
-  'sea-mistake': 'تحت البحر',
-  pine: 'شجرة صنوبر',
-  seaweed: 'طحالب',
-  tree: 'شجرة',
-  cactus: 'صبار',
-  dolphin: 'دلفين',
-  zebra: 'حمار وحشي',
-  whale: 'حوت',
-  shark: 'سمك القرش',
-  'harm-plant': 'نبات ذابل',
-  'harm-fish': 'سمكة مريضة',
-  'harm-river': 'نهر ملوث',
-  'cough-small': 'إنسان يسعل',
-  'bike-small': 'ركوب الدراجة الهوائية',
-  'burning-small': 'حرق النفايات',
-  'garbage-small': 'أكوام النفايات',
-  'cutting-small': 'قطع الأشجار',
-  'polar-scene': 'المناطق الثلجية',
-  'harm-scene': 'مكان متضرر',
-  'dead-fish': 'سمكة ميتة على الشاطئ',
-  // Lesson 2
-  'dirty-beach': 'شاطئ ملوث',
-  'clean-beach': 'شاطئ نظيف',
-  'smoke-land': 'دخان ونفايات',
-  garden: 'حديقة جميلة',
-  'fish-shore': 'سمكة ميتة',
-  'water-trash': 'رمي القمامة في الماء',
-  'factory-smoke': 'دخان المصانع',
-  'tree-cutting': 'قطع الأشجار',
-  'park-litter': 'رمي النفايات في الأماكن العامة',
-  coughing: 'صعوبة التنفس',
-  'oiled-bird': 'طائر مريض',
-  'dead-trees': 'أشجار ميتة',
-  'bin-food': 'نفايات الأطعمة',
-  'bin-plastic': 'نفايات بلاستيكية',
-  'bin-paper': 'نفايات ورقية',
-  'boy-bin-art': 'رمي النفايات في السلة',
-  'factory-art': 'دخان المصانع',
-  'bike-art': 'ركوب الدراجة الهوائية',
-  'cars-art': 'دخان السيارات',
-  'boy-bin': 'رمي النفايات في المكان المخصص لها',
-  'recycle-bins': 'فرز النفايات',
-  cyclists: 'استخدام الدراجة الهوائية',
-  'cloth-bag': 'كيس قماشي',
-  farmer: 'زراعة النباتات',
-  'dead-plants': 'نباتات متضررة',
-  'turtle-plastic': 'سلاحف بين النفايات',
-  'fruit-peel': 'قشور الفاكهة',
-  'plastic-bottle': 'علبة بلاستيك',
-  'burning-trash': 'حرق النفايات',
-  'food-waste': 'بقايا الطعام',
-  'plastic-waste': 'أشياء بلاستيكية',
-  'paper-waste': 'أوراق',
-  'litter-desert': 'رحلة في البر',
+  // كيف نرى الأشياء؟
+  eye: 'العين',
+  'eye-sun': 'النظر إلى أشعة الشمس',
+  'eye-rub': 'فرك العينين',
+  'eye-screen': 'الاقتراب من الشاشة',
+  'eye-tablet': 'الجهاز اللوحي لوقت طويل',
+  'eye-sunglasses': 'النظارة الشمسية',
+  'eye-far-tv': 'الجلوس بعيدا عن التلفاز',
+  'eye-wash': 'غسل العين بالماء',
+  // كيف نسمع الأصوات؟
+  ear: 'الأذن',
+  'ear-loud': 'الأصوات العالية',
+  'ear-cotton': 'العبث بالأذن',
+  'ear-headphones': 'السماعات لمدة طويلة',
+  'ear-bird': 'صوت هادئ',
+  'ear-tissue': 'تنظيف الأذن بمنديل رطب',
+  'ear-low': 'صوت منخفض في السماعات',
+  // كيف تساعدنا حاسة الشم؟
+  nose: 'الأنف',
+  'nose-dirty': 'عدم تنظيف الأنف',
+  'nose-dust': 'الغبار والدخان',
+  'nose-spray': 'شم الروائح الخطرة',
+  'nose-tissue': 'تنظيف الأنف بمنديل',
+  'nose-wash': 'غسل الأنف بالماء',
+  'nose-mask': 'تغطية الأنف بالكمام',
+  // كيف نكتشف الأشياء بحاسة اللمس؟
+  hand: 'اليد',
+  'hand-hot': 'لمس الأشياء الساخنة',
+  'hand-sharp': 'أشياء حادة',
+  'hand-chemicals': 'مواد كيميائية',
+  'hand-mitts': 'القفازات القماشية',
+  // كيف نعرف طعم الأشياء؟
+  tongue: 'اللسان',
+  'tongue-cleaners': 'تذوق المنظفات',
+  'tongue-scissors': 'وضع أشياء حادة على اللسان',
+  'tongue-hot': 'طعام ساخن جدا',
+  'tongue-mild': 'طعام معتدل الحرارة',
+  // ماذا نأكل؟
+  'kid-running': 'طفل نشيط',
+  'kid-sick': 'طفل مريض',
+  'kid-tired': 'طفل متعب',
+  'kid-happy': 'طفل سعيد',
+  // ما الأطعمة الصالحة للأكل؟
+  'food-spoiled': 'طعام فاسد',
+  'food-fresh': 'طعام طازج',
+  'food-expired': 'تاريخ الصلاحية',
+  'food-preserved': 'طعام محفوظ',
+  'sick-nausea': 'الغثيان',
+  'sick-stomach': 'ألم البطن',
+  'sick-appetite': 'فقدان الشهية',
+  // From the question bank
+  'body-boy': 'جسم الإنسان',
+  'bad-banana': 'موزة فاسدة',
+  'bad-cheese': 'جبن فاسد',
+  'bad-apple': 'تفاحة فاسدة',
+  'ok-milk': 'حليب',
+  'ok-eggs': 'بيض',
+  'ok-chicken': 'دجاج',
 } as const
 export type PicId = keyof typeof PICS
+
+/** Things drawn as pictures where the book shows a small icon: foods, sounds, smells, materials. */
+export const THINGS = {
+  // Sounds
+  bell: ['🔔', 'جرس'],
+  'bird-sing': ['🐦', 'عصفور'],
+  'police-car': ['🚓', 'سيارة شرطة'],
+  cat: ['🐱', 'قطة'],
+  motorbike: ['🏍️', 'دراجة نارية'],
+  megaphone: ['📢', 'مكبر صوت'],
+  siren: ['🚨', 'صفارة إنذار'],
+  music: ['🎵', 'نغمة هادئة'],
+  flower: ['🌸', 'زهرة'],
+  stone: ['🪨', 'حجر'],
+  teddy: ['🧸', 'دب لعبة'],
+  // Smells and the nose
+  rose: ['🌹', 'رائحة الورد'],
+  garbage: ['🗑️', 'رائحة القمامة'],
+  smoke: ['🏭', 'رائحة الدخان'],
+  mask: ['😷', 'كمام'],
+  gloves: ['🧤', 'قفازات'],
+  helmet: ['⛑️', 'خوذة'],
+  glasses: ['🕶️', 'نظارة'],
+  // Sight
+  sun: ['☀️', 'الشمس'],
+  tablet: ['📱', 'جهاز لوحي'],
+  tv: ['📺', 'تلفاز'],
+  tap: ['🚰', 'ماء نظيف'],
+  // Touch
+  feather: ['🪶', 'ريشة'],
+  cactus: ['🌵', 'صبار'],
+  sponge: ['🧽', 'إسفنجة'],
+  wood: ['🪵', 'خشب'],
+  ice: ['🧊', 'ثلج'],
+  tea: ['🍵', 'شاي ساخن'],
+  pencil: ['✏️', 'قلم'],
+  book: ['📕', 'كتاب'],
+  // Tastes and foods
+  lemon: ['🍋', 'ليمون'],
+  coffee: ['☕', 'قهوة'],
+  salt: ['🧂', 'ملح'],
+  banana: ['🍌', 'موز'],
+  candy: ['🍬', 'حلوى'],
+  donut: ['🍩', 'دونات'],
+  olives: ['🫒', 'زيتون'],
+  fries: ['🍟', 'بطاطا مقلية'],
+  cheese: ['🧀', 'جبن'],
+  orange: ['🍊', 'برتقال'],
+  'ice-cream': ['🍦', 'آيس كريم'],
+  chocolate: ['🍫', 'شوكولاتة'],
+  cookie: ['🍪', 'بسكويت'],
+  milk: ['🥛', 'حليب'],
+  bread: ['🍞', 'خبز'],
+  grapes: ['🍇', 'عنب'],
+  apple: ['🍎', 'تفاح'],
+  carrot: ['🥕', 'جزر'],
+  broccoli: ['🥦', 'بروكلي'],
+  fish: ['🐟', 'سمك'],
+  burger: ['🍔', 'برغر'],
+  soda: ['🥤', 'مشروب غازي'],
+  lollipop: ['🍭', 'مصاصة'],
+  cake: ['🍰', 'كيك'],
+  can: ['🥫', 'معلبات'],
+  lettuce: ['🥬', 'خس'],
+  meat: ['🥩', 'لحم'],
+  cucumber: ['🥒', 'خيار'],
+  strawberry: ['🍓', 'فراولة'],
+} as const satisfies Record<string, readonly [emoji: string, name: string]>
+export type ThingId = keyof typeof THINGS
 
 // ── Clip ids ──────────────────────────────────────────────────────────────
 export const clip = {
@@ -161,155 +209,132 @@ export const clip = {
 // ── Explanations ──────────────────────────────────────────────────────────
 // `text` is the book's sentence, shown under the answer; `say` is how Maryam explains it.
 export const FACTS = {
-  // Lesson 1 · أين تعيش الكائنات الحية؟
-  'places-differ': {
-    text: 'تختلف الكائنات الحية في الأماكن التي تعيش فيها.',
-    say: 'الكائنات الحية… مو كلها تعيش بنفس المكان. كل واحد له مكان يناسبه.',
+  // 1 · ما أجزاء جسم الإنسان؟
+  'body-parts': {
+    text: 'يتكون جسم الإنسان من أجزاء مختلفة: الرأس والذراعين والبطن والرجلين.',
+    say: 'جسمنا أجزاء مختلفة: الراس، والذراعين، والبطن، والريلين.',
   },
-  'land-water': {
-    text: 'بعض الكائنات الحية تعيش على اليابسة، وبعضها في الماء.',
-    say: 'في كائنات تعيش على اليابسة… يعني على الأرض. وفي كائنات تعيش في الماي.',
+  'body-places': {
+    text: 'الرأس في أعلى الجسم، والبطن في وسطه، والرجلان في أسفله.',
+    say: 'الراس فوق، والبطن في النص، والريلين تحت.',
   },
-  'land-places': {
-    text: 'من أماكن عيش الكائنات الحية على اليابسة: الغابات والصحراء والمناطق الثلجية والسهول.',
-    say: 'على اليابسة… في الغابة، والصحرا، والثلج، والسهول… كلها أماكن تعيش فيها الكائنات الحية.',
+  // 2 · كيف نرى الأشياء؟
+  'eye-sight': {
+    text: 'العين هي العضو الخاص بحاسة البصر، تساعدنا على رؤية الأشياء من حولنا.',
+    say: 'بالعين نشوف كل شي حولنا.',
   },
-  'water-places': {
-    text: 'من أماكن عيش الكائنات الحية في الماء: البحار والشعاب المرجانية.',
-    say: 'وفي الماي… البحر، والشعاب المرجانية… مليانة كائنات حية.',
+  'eye-care': {
+    text: 'نحافظ على العين: نرتدي النظارة الشمسية، ونبتعد عن الشاشات، ونغسلها بالماء النظيف.',
+    say: 'نحمي عيوننا: نلبس نظارة شمسية، ونبعد عن الشاشات، ونغسلها بماي نظيف.',
   },
-  'on-land': {
-    text: 'الجمل والسحلية والنخلة تعيش على اليابسة.',
-    say: 'الجمل، والسحلية، والنخلة… كلهم يعيشون على اليابسة، في البر.',
+  'eye-harm': {
+    text: 'يضر العين: أشعة الشمس المباشرة، وفرك العينين، والاقتراب الشديد من الشاشات.',
+    say: 'الشمس القوية، وفرك العيون، والقرب من الشاشة، كلها تضر العين.',
   },
-  'in-water': {
-    text: 'الأخطبوط والسمكة والمرجان تعيش في الماء.',
-    say: 'الأخطبوط، والسمكة، والمرجان… بيتهم الماي، ما يعيشون برا البحر.',
+  // 3 · كيف نسمع الأصوات؟
+  'ear-hearing': {
+    text: 'الأذن هي العضو الخاص بحاسة السمع، تمكننا من التعرف على الأصوات من حولنا.',
+    say: 'بالأذن نسمع الأصوات اللي حولنا.',
   },
-  'sea-animals': {
-    text: 'الحوت والدلفين وسمك القرش تعيش في الماء، والحمار الوحشي يعيش على اليابسة.',
-    say: 'الحوت، والدلفين، والقرش… يسبحون في البحر. أما الحمار الوحشي، فيمشي على اليابسة.',
+  'ear-care': {
+    text: 'نحافظ على الأذن: نخفض صوت السماعات، وننظفها بمنديل رطب، ونتجنب الأصوات العالية.',
+    say: 'نحمي الأذن: نوطي صوت السماعة، وننظفها بمنديل رطب، ونبعد عن الصوت العالي.',
   },
-  'water-plant': {
-    text: 'الطحالب نبات يعيش في الماء، والصبار والأشجار تعيش على اليابسة.',
-    say: 'الطحالب نبات… ينبت في الماي. أما الصبار والشجر، فينبتون على اليابسة.',
+  'ear-harm': {
+    text: 'يضر الأذن: الأصوات العالية، والسماعات لمدة طويلة، والعبث بها بأعواد الأذن.',
+    say: 'الصوت العالي، والسماعات وايد، واللعب بالأذن، كلها تضرها.',
   },
-  'shelter-why': {
-    text: 'المأوى يساعد الحيوانات على البقاء وحماية نفسها من الخطر.',
-    say: 'المأوى هو بيت الحيوان… يحميه من الخطر، ويساعده يعيش ويبقى.',
+  // 4 · كيف تساعدنا حاسة الشم؟
+  'nose-smell': {
+    text: 'الأنف هو العضو الخاص بحاسة الشم، يمكننا من التعرف على روائح الأشياء.',
+    say: 'بالخشم نشم الروايح اللي حولنا.',
   },
-  'shelter-differs': {
-    text: 'يختلف نوع المأوى من حيوان لآخر.',
-    say: 'مو كل الحيوانات لها نفس البيت… العصفور له عش، والأرنب له جحر، والسمكة لها صخور البحر.',
+  'nose-care': {
+    text: 'نحافظ على الأنف: نتجنب الروائح الخطرة، وننظفه بالمناديل، ونغطيه من الدخان والغبار.',
+    say: 'نحمي خشومنا: ما نشم الروايح الخطرة، وننظفه بمنديل، ونغطيه من الدخان والغبار.',
   },
-  nest: {
-    text: 'عش الشجرة هو مأوى لأنواع كثيرة من الطيور.',
-    say: 'العش بيت الطيور. تبنيه فوق الشجرة، وتحط فيه بيضها.',
+  'nose-harm': {
+    text: 'يضر الأنف: شم الروائح الخطرة، والتعرض للغبار ودخان السيارات، وعدم تنظيفه.',
+    say: 'الروايح الخطرة، والغبار، ودخان السيارات، كلها تضر الخشم.',
   },
-  burrow: {
-    text: 'الجحور هي مأوى للأرانب وبعض الحيوانات الصحراوية مثل الحصني.',
-    say: 'الجحر حفرة في الأرض… يسكن فيها الأرنب، والحصني بعد.',
+  smells: {
+    text: 'رائحة الزهور جميلة، ورائحة القمامة والدخان مزعجة.',
+    say: 'ريحة الورد حلوة، أما ريحة الزبالة والدخان فتضايق.',
   },
-  'tree-home': {
-    text: 'السناجب تتخذ من الأشجار مأوى لها.',
-    say: 'السنجاب… يسكن في الشجرة، داخل فتحة في جذعها.',
+  // 5 · كيف نكتشف الأشياء بحاسة اللمس؟
+  'hand-touch': {
+    text: 'اليد هي العضو الخاص بحاسة اللمس، تساعدنا على معرفة ملمس الأشياء.',
+    say: 'باليد نلمس الأشياء ونعرف ملمسها.',
   },
-  'sea-rocks': {
-    text: 'الكائنات البحرية تستخدم الصخور في البحر كمأوى لها.',
-    say: 'والسمك يتخبى بين الصخور والمرجان اللي في البحر. هذا بيته.',
+  textures: {
+    text: 'ملمس الأشياء مختلف: الريشة ناعمة، والحجر قاس، والإسفنجة طرية، والصبار خشن.',
+    say: 'الريشة ناعمة، والحجر قاسي، والإسفنجة طرية، والصبار خشن.',
   },
-  'lost-home': {
-    text: 'إذا فقد الحيوان مأواه يصعب عليه الحصول على الحماية.',
-    say: 'إذا الحيوان خسر بيته… ما يلقى مكان يحميه من المطر والبرد والخطر.',
+  'hand-care': {
+    text: 'نحافظ على اليد: نلبس القفازات عند لمس الساخن، ونتجنب المواد الخطرة والأشياء الحادة.',
+    say: 'نحمي ايدينا: نلبس قفازات للحار، ونبعد عن المنظفات والأشياء الحادة.',
   },
-  'sea-mistake': {
-    text: 'الأرنب والعصفور لا يعيشان في البحر.',
-    say: 'الأرنب والعصفور… مكانهم مو في البحر! الأرنب على اليابسة، والعصفور فوق الشجر.',
+  // 6 · كيف نعرف طعم الأشياء؟
+  'tongue-taste': {
+    text: 'اللسان هو العضو الخاص بحاسة التذوق، يمكننا من التعرف على طعم الأشياء.',
+    say: 'باللسان نعرف طعم الأكل.',
   },
-  'polar-water': {
-    text: 'الحوت والسمكة يعيشان في الماء.',
-    say: 'في الصورة… الحوت والسمكة بس يعيشون في الماي. الباقين يمشون على الثلج.',
+  tastes: {
+    text: 'مذاق الأشياء مختلف: الليمون حامض، والملح مالح، والموز حلو، والقهوة مرة.',
+    say: 'الليمون حامض، والملح مالح، والموز حلو، والقهوة مرة.',
   },
-  // Lesson 2 · كيف نحمي أماكن عيش الكائنات الحية؟
-  'harm-behaviors': {
-    text: 'بعض السلوكيات تضر أماكن عيش الكائنات الحية، مثل: رمي النفايات، ودخان المصانع، وقطع الأشجار، وعوادم السيارات.',
-    say: 'في أشياء تضر الأماكن اللي تعيش فيها الكائنات… مثل رمي الزبالة، ودخان المصانع، وقطع الشجر، ودخان السيارات.',
+  'tongue-care': {
+    text: 'نحافظ على اللسان: نأكل طعاما معتدل الحرارة، ونتجنب الأشياء الحادة والخطرة.',
+    say: 'نحمي لساننا: ناكل أكل مو حار وايد، وما نحط عليه أشياء حادة، وما نذوق المنظفات.',
   },
-  'waste-harm': {
-    text: 'النفايات في أماكن عيش الكائنات الحية تسبب لها الضرر.',
-    say: 'الزبالة في البحر وفي البر تضر الكائنات الحية، وتخرب بيوتها.',
+  'new-food': {
+    text: 'عند تجربة طعام جديد نتذوقه بحذر أولا.',
+    say: 'الأكل اليديد نذوقه شوي شوي أول.',
   },
-  'smoke-sick': {
-    text: 'دخان المصانع يسبب المرض للإنسان.',
-    say: 'دخان المصانع يوصخ الهوا… والناس يمرضون، ويكحون، ويصعب عليهم التنفس.',
+  // 7 · ماذا نأكل؟
+  healthy: {
+    text: 'الفواكه والخضار والحليب والخبز والسمك من الأطعمة الصحية.',
+    say: 'الفواكه، والخضار، والحليب، والخبز، والسمك، كلها أكل صحي.',
   },
-  'harm-animals': {
-    text: 'السلوكيات الضارة تسبب مرض الحيوانات وموتها.',
-    say: 'لما نوصخ البحر والبر… الحيوانات تمرض، وممكن تموت.',
+  unhealthy: {
+    text: 'الحلويات والمشروبات الغازية والوجبات السريعة أطعمة غير صحية.',
+    say: 'الحلاوة، والمشروبات الغازية، والأكل السريع، مو صحية.',
   },
-  'plants-harmed': {
-    text: 'إذا تضررت النباتات تمرض أو تموت الكائنات الحية الأخرى.',
-    say: 'إذا النبات تضرر… الكائنات الثانية بعد تمرض أو تموت، لأنها تحتاجه.',
+  'healthy-helps': {
+    text: 'الطعام الصحي يساعدنا على النمو السليم، ويعطينا الحركة والنشاط.',
+    say: 'الأكل الصحي يكبرنا صح، ويعطينا نشاط وحركة.',
   },
-  'put-in-bin': {
-    text: 'نرمي النفايات في المكان المخصص لها.',
-    say: 'الزبالة مكانها السلة… مو الأرض، ولا البحر.',
+  'unhealthy-sick': {
+    text: 'كثرة تناول الأطعمة غير الصحية تسبب الأمراض والتعب.',
+    say: 'إذا كثرنا من الأكل غير الصحي، نمرض ونتعب.',
   },
-  bike: {
-    text: 'نستخدم الدراجة الهوائية بدلا من السيارات.',
-    say: 'القاري ما يطلع دخان، فهو أحسن للهوا من السيارة.',
+  // 8 · ما الأطعمة الصالحة للأكل؟
+  'edible-kinds': {
+    text: 'الأطعمة الصالحة للأكل: طازجة تحتاج للتبريد، ومحفوظة لا تحتاج للتبريد.',
+    say: 'الأكل الصالح نوعين: طازج يبيله ثلاجة، ومحفوظ ما يبيله ثلاجة.',
   },
-  'plant-trees': {
-    text: 'نزرع النباتات ولا نقطع الأشجار.',
-    say: 'نزرع الشجر… وما نقطعه. الشجر ينظف الهوا، ويصير بيت للطيور.',
+  inedible: {
+    text: 'الأطعمة غير الصالحة للأكل: فاسدة بها عفن، أو منتهية الصلاحية.',
+    say: 'الأكل الخربان فيه عفن، أو خلص تاريخه، وما ناكله.',
   },
-  'cloth-bag': {
-    text: 'نستخدم الأكياس القماشية بدلا من البلاستيكية.',
-    say: 'كيس القماش… نستخدمه مرة ومرتين وثلاث، بدل كيس البلاستيك.',
+  'spoiled-sick': {
+    text: 'تناول الطعام الفاسد يسبب المرض: آلام البطن، والغثيان، والحمى، وفقدان الشهية.',
+    say: 'الأكل الخربان يمرضنا: يعور البطن، ونستفرغ، ونصخن.',
   },
-  recycle: {
-    text: 'إعادة تدوير النفايات تساعدنا، وتحمي أرضنا.',
-    say: 'إعادة التدوير… يعني نسوي من النفايات أشياء جديدة، وتقل الزبالة في أرضنا.',
-  },
-  'sort-paper': {
-    text: 'الأوراق نضعها في صندوق النفايات الورقية.',
-    say: 'الورق مكانه صندوق النفايات الورقية.',
-  },
-  'sort-plastic': {
-    text: 'الأشياء البلاستيكية نضعها في صندوق النفايات البلاستيكية.',
-    say: 'البلاستيك… مكانه صندوق النفايات البلاستيكية.',
-  },
-  'sort-food': {
-    text: 'بقايا الطعام نضعها في صندوق نفايات الأطعمة.',
-    say: 'بقايا الأكل، والقشور… مكانها صندوق نفايات الأطعمة.',
-  },
-  burning: {
-    text: 'حرق النفايات يضر الهواء والتربة.',
-    say: 'لما نحرق الزبالة… الدخان يوصخ الهوا، والرماد يضر التربة.',
-  },
-  'dead-fish': {
-    text: 'رمي النفايات في البحر يسبب موت الأسماك.',
-    say: 'السمكة ماتت لأن الناس قطوا الزبالة في البحر.',
-  },
-  'harm-places': {
-    text: 'أكياس النفايات تضر التربة، والدخان يضر الهواء، والنفايات في الماء تضر الماء.',
-    say: 'أكياس الزبالة على الأرض تضر التربة… والدخان فوق يضر الهوا… والزبالة في الماي تضر الماي.',
-  },
-  'clean-beach': {
-    text: 'الشاطئ النظيف نلعب ونسبح فيه بأمان.',
-    say: 'الشاطي النظيف نلعب فيه ونسبح بأمان. أما الوصخ، فيضرنا ويضر السمك.',
-  },
-  'litter-harm': {
-    text: 'العلب والأكياس والدخان تسبب الضرر للمكان.',
-    say: 'القواطي، والأكياس، والدخان… كلها تضر المكان اللي نلعب فيه.',
-  },
-  'turtle-plastic': {
-    text: 'بعض الحيوانات تظن أن النفايات طعام فتأكلها، فتمرض.',
-    say: 'السلحفاة أحيانا تحسب كيس البلاستيك أكل… وتاكله وتمرض.',
+  fridge: {
+    text: 'نحافظ على الأطعمة الطازجة بالتبريد كي لا تفسد بسرعة.',
+    say: 'الأكل الطازج نحطه بالثلاجة عشان ما يخرب بسرعة.',
   },
 } as const satisfies Record<string, { text: string; say: string }>
 
 export type FactId = keyof typeof FACTS
+
+/**
+ * Whether Maryam reads the explanations. The voice credits of 1 December 2026 covered the questions,
+ * choices and rows of this test; the explanations are recorded after the credits renew (2 December),
+ * and until then they are shown on screen only.
+ */
+export const FACTS_SPOKEN = false
 
 // ── Topics ────────────────────────────────────────────────────────────────
 export interface Topic {
@@ -322,8 +347,14 @@ export interface Topic {
 }
 
 export const TOPICS: Topic[] = [
-  { id: 'habitats', title: 'أين تعيش الكائنات الحية؟', field: 'الدرس الأول', pages: 'صفحة ١٢ – ١٨', art: ['pic:fish', 'pic:rabbit'] },
-  { id: 'protect', title: 'كيف نحمي أماكن عيش الكائنات الحية؟', field: 'الدرس الثاني', pages: 'صفحة ١٩ – ٢٥', art: ['pic:boy-bin-art', 'pic:bike-art'] },
+  { id: 'body', title: 'ما أجزاء جسم الإنسان؟', field: 'الدرس الأول', pages: 'صفحة ٣٢ – ٣٤', art: ['pic:body-boy'] },
+  { id: 'sight', title: 'كيف نرى الأشياء؟', field: 'الدرس الثاني', pages: 'صفحة ٣٥ – ٣٨', art: ['pic:eye'] },
+  { id: 'hearing', title: 'كيف نسمع الأصوات؟', field: 'الدرس الثالث', pages: 'صفحة ٣٩ – ٤٢', art: ['pic:ear'] },
+  { id: 'smell', title: 'كيف تساعدنا حاسة الشم؟', field: 'الدرس الرابع', pages: 'صفحة ٤٣ – ٤٦', art: ['pic:nose'] },
+  { id: 'touch', title: 'كيف نكتشف الأشياء بحاسة اللمس؟', field: 'الدرس الخامس', pages: 'صفحة ٤٧ – ٥١', art: ['pic:hand'] },
+  { id: 'taste', title: 'كيف نعرف طعم الأشياء؟', field: 'الدرس السادس', pages: 'صفحة ٥٢ – ٥٦', art: ['pic:tongue'] },
+  { id: 'eating', title: 'ماذا نأكل؟', field: 'الدرس السابع', pages: 'صفحة ٥٧ – ٦٠', art: ['🍎', '🥦'] },
+  { id: 'edible', title: 'ما الأطعمة الصالحة للأكل؟', field: 'الدرس الثامن', pages: 'صفحة ٦١ – ٦٤', art: ['pic:food-fresh'] },
 ]
 
 // ── The paper's instruction lines ─────────────────────────────────────────
@@ -360,8 +391,8 @@ export const ASK_LINES = {
   ],
   choose: [
     'نطالع الصورة… ونختار الجواب المناسب.',
-    'الصورة فيها سالفة… شنو الجواب الصح؟',
-    'نسمع السؤال زين… وبعدين نختار من الدواير.',
+    'شنو الجواب الصح حسب الصورة؟',
+    'نسمع السؤال زين ونختار من الدواير.',
   ],
   word: [
     'بين القوسين كلمتين، نحط دائرة على الكلمة الصح.',
@@ -558,7 +589,12 @@ const YES: Option = { id: 'yes', art: 'tf:yes', label: 'صح' }
 const NO: Option = { id: 'no', art: 'tf:no', label: 'خطأ' }
 
 const pic = (id: PicId, caption = false): Option => ({ id, art: `pic:${id}`, label: PICS[id], ...(caption ? { caption: PICS[id] } : {}) })
-const pics = (ids: PicId[], caption = false) => ids.map((id) => pic(id, caption))
+/** A picture from the book, or a small object drawn as a picture. */
+type Shown = PicId | ThingId
+const isThing = (id: Shown): id is ThingId => id in THINGS
+const thing = (id: ThingId): Option => ({ id, art: THINGS[id][0], label: THINGS[id][1] })
+const opt = (id: Shown): Option => (isThing(id) ? thing(id) : pic(id))
+const opts = (ids: Shown[]) => ids.map(opt)
 
 /** A written choice with its spoken form (Kuwaiti, when the book's word is said differently). */
 type Said = [text: string, say: string] | string
@@ -588,17 +624,10 @@ function written(prefix: string, items: Said[]): Option[] {
 }
 
 /** «اختر… بوضع علامة (✓) في المربع»: one right picture among others, drawn afresh every round. */
-function tick(topic: TopicId, slug: string, prompt: string, say: string, right: PicId[], wrong: PicId[], count: number, fact: FactId | ((right: Option) => FactId), difficulty: number, skill: string): Question {
-  const draw: Draw = { right: pics(right), wrong: pics(wrong), count, ...(typeof fact === 'function' ? { fact } : {}) }
+function tick(topic: TopicId, slug: string, prompt: string, say: string, right: Shown[], wrong: Shown[], count: number, fact: FactId | ((right: Option) => FactId), difficulty: number, skill: string): Question {
+  const draw: Draw = { right: opts(right), wrong: opts(wrong), count, ...(typeof fact === 'function' ? { fact } : {}) }
   const first = typeof fact === 'function' ? fact(draw.right[0]!) : fact
   return withDraw(said(base(topic, slug, 'pick', 'tick', prompt, say, first, difficulty, skill), say), draw)
-}
-
-/** «في المجموعة رقم»: cards of two pictures; the first card is right. */
-function groups(topic: TopicId, slug: string, prompt: string, say: string, right: [PicId, PicId], wrong: [PicId, PicId][], fact: FactId, difficulty: number, skill: string): Question {
-  const question = said(base(topic, slug, 'pick', 'tick', prompt, say, fact, difficulty, skill), say)
-  const options = [right, ...wrong].map(([a, b], n): Option => ({ id: `g${n + 1}`, art: `pics:${a}+${b}`, label: `${PICS[a]} و${PICS[b]}` }))
-  return { ...question, options, answer: options[0]!.id }
 }
 
 /** One question asked about a picture that changes every round; the choices stay. */
@@ -635,41 +664,25 @@ function word(topic: TopicId, slug: string, before: string, after: string, right
 }
 
 /** «ضع (✗) على الصور…» or «حوط الصور…»: every right picture is marked, and nothing else. */
-function marks(topic: TopicId, slug: string, format: 'cross' | 'circle', prompt: string, say: string | null, good: PicId[], bad: PicId[], goodCount: number, badCount: number, fact: FactId, difficulty: number, skill: string, instruction?: string): Question {
-  const pictureDraw: PictureDraw = { good: pics(good), bad: pics(bad), goodCount, badCount }
+function marks(topic: TopicId, slug: string, format: 'cross' | 'circle', prompt: string, say: string | null, good: Shown[], bad: Shown[], goodCount: number, badCount: number, fact: FactId, difficulty: number, skill: string, instruction?: string): Question {
+  const pictureDraw: PictureDraw = { good: opts(good), bad: opts(bad), goodCount, badCount }
   const question = said(base(topic, slug, 'circle', format, prompt, say, fact, difficulty, skill), say)
   return withPictures({ ...question, ...(instruction ? { instruction } : {}), marks: format === 'cross' ? 'cross' : 'ring' }, pictureDraw)
 }
 
-/** «لون…»: each creature takes orange (land) or blue (water). */
-function color(topic: TopicId, slug: string, land: PicId[], water: PicId[], fact: FactId, difficulty: number): Question {
-  const pictureDraw: PictureDraw = { good: pics(land), bad: pics(water), goodCount: land.length, badCount: water.length }
-  return withPictures(base(topic, slug, 'color', 'color', '', null, fact, difficulty, 'classify_habitat'), pictureDraw)
-}
-
 /** The Ministry's table: sentences in group (أ), numbered pictures in group (ب). */
-function table(topic: TopicId, slug: string, pairs: [sentence: Said, answer: PicId][], extra: PicId[], rows: number, fact: FactId, difficulty: number, skill: string): Question {
+function table(topic: TopicId, slug: string, pairs: [sentence: Said, answer: Shown][], extra: Shown[], rows: number, fact: FactId, difficulty: number, skill: string, instruction?: string): Question {
   const rowDraw: RowDraw = {
     pairs: pairs.map(([sentence, answer], n) => {
       const id = `${topic}-${slug}-${n + 1}`
-      return { row: { id: `r${n + 1}`, text: textOf(sentence), clip: speak(clip.row(id), sayOf(sentence)), answer }, key: pic(answer) }
+      return { row: { id: `r${n + 1}`, text: textOf(sentence), clip: speak(clip.row(id), sayOf(sentence)), answer }, key: opt(answer) }
     }),
     rows,
-    extra: pics(extra),
+    extra: opts(extra),
     extraCount: 1,
   }
-  return withRows(base(topic, slug, 'rows', 'table', '', null, fact, difficulty, skill), rowDraw)
-}
-
-/** «صنف الحيوانات بوضع الرقم المناسب للمأوى»: numbered animals above, their homes below. */
-function homes(topic: TopicId, slug: string, pairs: [animal: PicId, home: PicId][], rows: number, fact: FactId, difficulty: number): Question {
-  const rowDraw: RowDraw = {
-    pairs: pairs.map(([animal, home]) => ({ row: { id: home, art: `pic:${home}`, answer: animal }, key: pic(animal) })),
-    rows,
-    extra: [],
-    extraCount: 0,
-  }
-  return withRows(base(topic, slug, 'rows', 'homes', '', null, fact, difficulty, 'shelter_classify'), rowDraw)
+  const question = base(topic, slug, 'rows', 'table', '', null, fact, difficulty, skill)
+  return withRows(instruction ? { ...question, instruction } : question, rowDraw)
 }
 
 /** A big picture to circle in: the spots in `good` are circled, and nothing else. */
@@ -679,10 +692,11 @@ function sceneQ(topic: TopicId, slug: string, prompt: string, say: string, scene
 }
 
 /** «ضع الرقم المناسب على الصورة»: numbered sentences, each placed on its spot. */
-function numberQ(topic: TopicId, slug: string, scene: Scene, rows: [sentence: Said, spot: string][], fact: FactId, difficulty: number): Question {
-  const question = base(topic, slug, 'scene', 'number', '', null, fact, difficulty, 'harm_places')
+function numberQ(topic: TopicId, slug: string, scene: Scene, rows: [sentence: Said, spot: string][], fact: FactId, difficulty: number, skill: string, instruction?: string): Question {
+  const question = base(topic, slug, 'scene', 'number', '', null, fact, difficulty, skill)
   return {
     ...question,
+    ...(instruction ? { instruction } : {}),
     scene,
     rows: rows.map(([sentence, spot], n) => ({ id: `r${n + 1}`, text: textOf(sentence), clip: speak(clip.row(`${topic}-${slug}-${n + 1}`), sayOf(sentence)), answer: spot })),
   }
@@ -711,517 +725,221 @@ function spareKeys(rowDraw: RowDraw, chosen: RowDraw['pairs']): Option[] {
 }
 
 // ── The pictures to draw from ─────────────────────────────────────────────
-const IN_WATER: PicId[] = ['fish', 'whale', 'dolphin', 'shark']
-const ON_LAND: PicId[] = ['zebra', 'rabbit', 'squirrel', 'bird']
-const LAND_PLANTS: PicId[] = ['cactus', 'tree', 'pine']
-const PROTECTING: PicId[] = ['bike-art', 'bike-small', 'boy-bin-art', 'farmer', 'cloth-bag', 'cyclists', 'boy-bin', 'recycle-bins']
-const HARMING: PicId[] = ['factory-art', 'cars-art', 'burning-small', 'cutting-small', 'garbage-small', 'factory-smoke', 'tree-cutting', 'park-litter', 'water-trash']
-const HARMED: PicId[] = ['smoke-land', 'fish-shore', 'oiled-bird', 'dead-trees', 'dead-plants', 'turtle-plastic']
-const UNHARMED: PicId[] = ['garden', 'clean-beach']
+const ORGANS: PicId[] = ['eye', 'ear', 'nose', 'hand', 'tongue']
+const others = (organ: PicId) => ORGANS.filter((id) => id !== organ)
 
-/** Where each picture lives, for «أين يعيش هذا الكائن الحي؟». */
-const WHERE: [PicId, 'desert' | 'sea'][] = [
-  ['line-camel', 'desert'],
-  ['line-lizard', 'desert'],
-  ['line-palm', 'desert'],
-  ['line-octopus', 'sea'],
-  ['line-fish', 'sea'],
-  ['line-coral', 'sea'],
-]
+const EYE_GOOD: PicId[] = ['eye-sunglasses', 'eye-far-tv', 'eye-wash']
+const EYE_BAD: PicId[] = ['eye-rub', 'eye-screen', 'eye-tablet', 'eye-sun']
+const EAR_GOOD: PicId[] = ['ear-low', 'ear-tissue', 'ear-bird']
+const EAR_BAD: PicId[] = ['ear-cotton', 'ear-headphones', 'ear-loud']
+const NOSE_GOOD: PicId[] = ['nose-tissue', 'nose-mask', 'nose-wash']
+const NOSE_BAD: PicId[] = ['nose-spray', 'nose-dust', 'nose-dirty']
+const HAND_BAD: PicId[] = ['hand-hot', 'hand-sharp', 'hand-chemicals']
+const TONGUE_BAD: PicId[] = ['tongue-hot', 'tongue-scissors', 'tongue-cleaners']
+/** Good habits from the other lessons, to stand beside a lesson's harms. */
+const CARING: PicId[] = ['hand-mitts', 'tongue-mild', 'eye-wash', 'nose-tissue', 'ear-low']
 
-/** Each animal and its home (book page 15). */
-const HOMES: [animal: PicId, home: PicId, fact: FactId][] = [
-  ['bird', 'nest', 'nest'],
-  ['rabbit', 'burrow', 'burrow'],
-  ['fish', 'coral-home', 'sea-rocks'],
-  ['squirrel', 'tree-hole', 'tree-home'],
-]
+const HEALTHY: ThingId[] = ['apple', 'carrot', 'broccoli', 'fish', 'milk', 'bread', 'grapes']
+const UNHEALTHY: ThingId[] = ['soda', 'donut', 'fries', 'lollipop', 'burger', 'chocolate', 'candy', 'cake']
 
-const HARM_SHOWN: [PicId, number, FactId][] = [
-  ['tree-cutting', 1, 'plant-trees'],
-  ['cutting-small', 1, 'plant-trees'],
-  ['factory-smoke', 0, 'smoke-sick'],
-  ['factory-art', 0, 'smoke-sick'],
-  ['park-litter', 3, 'waste-harm'],
-  ['water-trash', 3, 'waste-harm'],
-  ['garbage-small', 3, 'waste-harm'],
-]
-
-const WASTE: [PicId, 'bin-paper' | 'bin-plastic' | 'bin-food', FactId][] = [
-  ['paper-waste', 'bin-paper', 'sort-paper'],
-  ['plastic-waste', 'bin-plastic', 'sort-plastic'],
-  ['plastic-bottle', 'bin-plastic', 'sort-plastic'],
-  ['food-waste', 'bin-food', 'sort-food'],
-  ['fruit-peel', 'bin-food', 'sort-food'],
-]
-
-// ── The pictures to circle in (spots in percent of the picture) ──────────
-const SEA_MISTAKE: Scene = {
-  pic: 'sea-mistake',
+// ── The body drawing (the question bank, page 39), spots in percent of the picture ──
+const BODY: Scene = {
+  pic: 'body-boy',
   spots: [
-    { id: 'rabbit', label: 'أرنب', box: [33, 44, 51, 85] },
-    { id: 'bird', label: 'عصفور', box: [49, 30, 65, 53] },
-    { id: 'shark', label: 'سمك القرش', box: [1, 11, 36, 41] },
-    { id: 'jellyfish', label: 'قنديل البحر', box: [75, 11, 87, 34] },
-    { id: 'stripes', label: 'سمكة مخططة', box: [72, 43, 90, 57] },
-    { id: 'clown', label: 'سمكة صغيرة', box: [22, 57, 34, 70] },
-    { id: 'crab', label: 'سلطعون', box: [60, 67, 77, 88] },
-    { id: 'octopus', label: 'أخطبوط', box: [78, 57, 97, 92] },
-  ],
-  good: ['rabbit', 'bird'],
-}
-
-const POLAR_WATER: Scene = {
-  pic: 'polar-scene',
-  spots: [
-    { id: 'orca', label: 'حوت', box: [0, 35, 30, 56] },
-    { id: 'fish', label: 'سمكة', box: [34, 89, 60, 100] },
-    { id: 'bear', label: 'دب قطبي', box: [45, 10, 72, 40] },
-    { id: 'deer', label: 'غزال', box: [82, 13, 100, 59] },
-    { id: 'rabbit', label: 'أرنب', box: [9, 61, 32, 86] },
-    { id: 'wolf', label: 'ذئب', box: [58, 55, 96, 90] },
-  ],
-  good: ['orca', 'fish'],
-}
-
-const LITTER_DESERT: Scene = {
-  pic: 'litter-desert',
-  // The things that harm come last, so they sit above the children where the two meet.
-  spots: [
-    { id: 'tent', label: 'خيمة', box: [2, 24, 34, 62] },
-    { id: 'boy-red', label: 'ولد يلعب', box: [25, 20, 47, 80] },
-    { id: 'boy-yellow', label: 'ولد يلعب', box: [60, 30, 82, 80] },
-    { id: 'ball', label: 'كرة', box: [47, 74, 58, 93] },
-    { id: 'smoke', label: 'دخان المصانع', box: [76, 14, 99, 48] },
-    { id: 'smoke-left', label: 'دخان', box: [0, 6, 24, 32] },
-    { id: 'bottle-left', label: 'علبة بلاستيك', box: [6, 70, 22, 86] },
-    { id: 'bag-black', label: 'كيس أسود', box: [12, 88, 25, 100] },
-    { id: 'can', label: 'علبة', box: [28, 85, 40, 100] },
-    { id: 'bag', label: 'كيس', box: [70, 82, 84, 96] },
-    { id: 'bottle-right', label: 'علبة زجاج', box: [84, 85, 100, 100] },
-  ],
-  good: ['smoke', 'smoke-left', 'bottle-left', 'bag-black', 'can', 'bag', 'bottle-right'],
-  need: 3,
-}
-
-const HARM_SCENE: Scene = {
-  pic: 'harm-scene',
-  spots: [
-    { id: 'air', label: 'الدائرة فوق', box: [57, 1, 73, 19] },
-    { id: 'soil', label: 'الدائرة في الوسط', box: [72, 42, 89, 61] },
-    { id: 'water', label: 'الدائرة تحت', box: [29, 74, 46, 92] },
+    { id: 'head', label: 'الرأس', box: [27, 0, 67, 37] },
+    { id: 'arm', label: 'الذراع', box: [1, 37, 34, 57] },
+    { id: 'arm-2', label: 'الذراع الأخرى', box: [61, 37, 95, 57] },
+    { id: 'belly', label: 'البطن', box: [35, 40, 61, 68] },
+    { id: 'leg', label: 'الرجل', box: [29, 68, 68, 99] },
   ],
   good: [],
 }
+const bodyCircling = (good: string[]): Scene => ({ ...BODY, good })
 
 export const QUESTIONS: Question[] = [
-  // 1. أين تعيش الكائنات الحية؟ ─────────────────────────────────────────────
-  tick('habitats', 'lives-in-water', 'كائن حي يعيش في الماء:', 'كائن حي يعيش في الماي… أي واحد؟', IN_WATER, [...ON_LAND, ...LAND_PLANTS], 3, 'sea-animals', d(15), 'water_animals'),
-  tick('habitats', 'lives-on-land', 'حيوان يعيش على اليابسة:', 'حيوان يعيش على اليابسة… منو هو؟', ['zebra', 'rabbit', 'squirrel'], IN_WATER, 3, 'sea-animals', d(15), 'land_animals'),
-  tick('habitats', 'land-place', 'مكان تعيش فيه الكائنات الحية على اليابسة:', 'مكان تعيش فيه الكائنات الحية على اليابسة… وينه؟', ['forest', 'desert-life', 'polar-life', 'savanna'], ['reef', 'sea'], 2, 'land-places', d(20), 'habitats_land'),
-  tick('habitats', 'water-place', 'مكان تعيش فيه الكائنات الحية في الماء:', 'وين المكان اللي تعيش فيه الكائنات الحية في الماي؟', ['reef', 'sea'], ['forest', 'desert-life', 'polar-life', 'savanna'], 3, 'water-places', d(20), 'habitats_water'),
-  tick('habitats', 'water-plant', 'نبات يعيش في الماء:', 'وين النبات اللي ينبت في الماي؟', ['seaweed'], LAND_PLANTS, 3, 'water-plant', d(25), 'water_plants'),
-  groups(
-    'habitats',
-    'tree-group',
-    'الحيوانات التي تتخذ من الشجر مأوى لها في المجموعة:',
-    'الحيوانات اللي تسكن في الشجر… في أي مجموعة؟',
-    ['squirrel', 'bird'],
-    [['rabbit', 'squirrel'], ['fish', 'bird'], ['rabbit', 'fish']],
-    'tree-home',
-    d(35),
-    'shelter_trees',
-  ),
-  about(
-    'habitats',
-    'where-lives',
-    'tick',
-    'أين يعيش هذا الكائن الحي؟',
-    'وين يعيش هذا الكائن الحي؟',
-    pics(['desert', 'sea'], true),
-    WHERE.map(([picture, place]) => ({ picture: `pic:${picture}`, answer: place, fact: place === 'desert' ? 'on-land' : 'in-water' })),
-    d(15),
-    'classify_habitat',
-    true,
-  ),
-  about(
-    'habitats',
-    'which-home',
-    'tick',
-    'أي مأوى يناسب هذا الحيوان؟',
-    'أي مأوى يناسب هذا الحيوان؟',
-    pics(['nest', 'burrow', 'coral-home', 'tree-hole']),
-    HOMES.map(([animal, home, fact]) => ({ picture: `pic:${animal}`, answer: home, fact })),
-    d(20),
-    'shelter_match',
-  ),
-  about(
-    'habitats',
-    'whose-home',
-    'tick',
-    'من يعيش في هذا المأوى؟',
-    'هذا المأوى… منو يسكن فيه؟',
-    pics(['bird', 'rabbit', 'fish', 'squirrel']),
-    HOMES.map(([animal, home, fact]) => ({ picture: `pic:${home}`, answer: animal, fact })),
-    d(20),
-    'shelter_match',
-  ),
-  choose(
-    'habitats',
-    'burrow-animals',
-    'الحيوانات التي يمكن أن تعيش في هذا المأوى هي:',
-    'الحيوانات اللي ممكن تعيش في هالمأوى… منو؟',
-    'sand-burrow',
-    ['الأرنب والحصني', 'الأرنب والحصني'],
-    [['الدب والسنجاب', 'الدب والسنجاب'], ['العصفور والذئب', 'العصفور والذيب'], ['الأرنب والسنجاب', 'الأرنب والسنجاب']],
-    'burrow',
-    d(40),
-    'shelter_burrow',
-  ),
-  choose(
-    'habitats',
-    'lost-home',
-    'ماذا يحدث للحيوان إذا فقد مأواه؟',
-    'إذا الحيوان خسر مأواه… شنو يصير له؟',
-    'lost-home',
-    ['يصعب عليه الحصول على الحماية', 'ما يلقى مكان يحميه'],
-    [['يصبح أقوى', 'يصير أقوى'], ['لا يتغير شيء', 'ما يتغير شي']],
-    'lost-home',
-    d(40),
-    'shelter_why',
-  ),
-  choose(
-    'habitats',
-    'rabbit-home',
-    'ما مأوى هذا الحيوان؟',
-    'هذا الأرنب… شنو مأواه؟',
-    'rabbit-burrow',
-    ['الجحر', 'الجحر'],
-    [['العش', 'العش'], ['صخور البحر', 'صخور البحر']],
-    'burrow',
-    d(20),
-    'shelter_burrow',
-  ),
-  choose(
-    'habitats',
-    'bird-home',
-    'ما مأوى هذا الطائر؟',
-    'هذا الطير… شنو مأواه؟',
-    'bird-nest',
-    ['العش', 'العش'],
-    [['الجحر', 'الجحر'], ['صخور البحر', 'صخور البحر']],
-    'nest',
-    d(15),
-    'shelter_nest',
-  ),
-  choose(
-    'habitats',
-    'fennec-home',
-    'يعيش الحصني الصحراوي في:',
-    'الحصني اللي يعيش في الصحرا… وين بيته؟',
-    'fennec-burrow',
-    ['الجحر', 'الجحر'],
-    [['البحر', 'البحر'], ['العش', 'العش']],
-    'burrow',
-    d(30),
-    'shelter_burrow',
-  ),
-  choose(
-    'habitats',
-    'squirrel-home',
-    'أين يتخذ السنجاب مأواه؟',
-    'السنجاب… وين يسوي بيته؟',
-    'squirrel-tree',
-    ['في الأشجار', 'في الشجر'],
-    [['في البحر', 'في البحر'], ['في جحر تحت الأرض', 'في جحر تحت الأرض']],
-    'tree-home',
-    d(25),
-    'shelter_trees',
-  ),
-  choose(
-    'habitats',
-    'sea-shelter',
-    'تستخدم الكائنات البحرية مأوى لها:',
-    'سمك البحر… شنو يستخدم بيت له؟',
-    'sea-rocks',
-    ['الصخور في البحر', 'الصخور اللي في البحر'],
-    [['أعشاش الطيور', 'أعشاش الطيور'], ['جحور الأرانب', 'جحور الأرانب']],
-    'sea-rocks',
-    d(30),
-    'shelter_sea',
-  ),
-  word('habitats', 'places', 'أماكن عيش الحيوانات والنباتات', '.', 'مختلفة', 'متشابهة', 'أماكن عيش الحيوانات والنباتات… متشابهة؟ ولا مختلفة؟', 'places-differ', d(25), 'habitats_differ', false),
-  word('habitats', 'survive', 'لكل كائن حي مأوى يحميه ويساعده على', '.', 'البقاء', 'الانتقال', 'لكل كائن حي مأوى يحميه… ويساعده على شنو؟ البقاء؟ ولا الانتقال؟', 'shelter-why', d(35), 'shelter_why'),
-  word('habitats', 'fish-water', 'الأسماك من الحيوانات التي تعيش في', '.', 'الماء', 'اليابسة', 'الأسماك من الحيوانات اللي تعيش في… الماي؟ ولا اليابسة؟', 'sea-animals', d(15), 'water_animals'),
-  word('habitats', 'camel-land', 'الجمل يعيش على', '.', 'اليابسة', 'الماء', 'الجمل يعيش على… اليابسة؟ ولا الماي؟', 'on-land', d(15), 'land_animals'),
-  word('habitats', 'nest-birds', 'العش مأوى', '.', 'للطيور', 'للأسماك', 'العش مأوى… للطيور؟ ولا للسمك؟', 'nest', d(15), 'shelter_nest'),
-  word('habitats', 'squirrel-trees', 'السنجاب يتخذ من', 'مأوى له.', 'الأشجار', 'البحر', 'السنجاب يسوي بيته في… البحر؟ ولا الشجر؟', 'tree-home', d(20), 'shelter_trees', false),
-  tf('habitats', 'all-on-land', 'جميع الكائنات الحية تعيش على اليابسة.', 'كل الكائنات الحية تعيش على اليابسة.', false, 'land-water', d(20)),
-  tf('habitats', 'fish-in-water', 'الأسماك من الحيوانات التي تعيش في الماء.', 'السمك من الحيوانات اللي تعيش في الماي.', true, 'sea-animals', d(10)),
-  tf('habitats', 'some-land-some-water', 'بعض الكائنات الحية تعيش على اليابسة، وبعضها في الماء.', 'بعض الكائنات الحية تعيش على اليابسة… وبعضها في الماي.', true, 'land-water', d(20)),
-  tf('habitats', 'places-differ', 'تختلف أماكن عيش الكائنات الحية.', 'أماكن عيش الكائنات الحية… تختلف.', true, 'places-differ', d(20)),
-  tf('habitats', 'squirrel-burrow', 'يتخذ السنجاب من جحور الأرض مأوى له.', 'السنجاب يسكن في جحر تحت الأرض.', false, 'tree-home', d(35), 'squirrel'),
-  tf('habitats', 'rabbit-burrow', 'الجحور مأوى للأرانب.', 'الجحور… بيوت للأرانب.', true, 'burrow', d(15), 'rabbit'),
-  tf('habitats', 'same-shelter', 'جميع الحيوانات لها المأوى نفسه.', 'كل الحيوانات بيتها نفس الشي.', false, 'shelter-differs', d(30)),
-  tf('habitats', 'shelter-protects', 'المأوى يساعد الحيوانات على حماية نفسها من الخطر.', 'المأوى يساعد الحيوانات تحمي نفسها من الخطر.', true, 'shelter-why', d(20)),
-  tf('habitats', 'camel-in-water', 'يعيش الجمل في الماء.', 'الجمل يعيش في الماي.', false, 'on-land', d(10), 'line-camel'),
-  tf('habitats', 'nest-birds', 'العش مأوى لأنواع كثيرة من الطيور.', 'العش بيت لأنواع وايد من الطيور.', true, 'nest', d(15), 'nest'),
-  table(
-    'habitats',
-    'homes',
-    [
-      [['حيوان يتخذ الصخور في البحر مأوى له.', 'حيوان بيته الصخور اللي في البحر.'], 'fish'],
-      [['حيوان يتخذ من الأشجار مأوى له.', 'حيوان بيته في الشجر.'], 'squirrel'],
-      [['حيوان يتخذ من الجحور مأوى له.', 'حيوان بيته جحر في الأرض.'], 'rabbit'],
-      [['حيوان يبني عشه فوق الشجرة.', 'حيوان يبني عشه فوق الشجرة.'], 'bird'],
-    ],
-    [],
-    2,
-    'shelter-differs',
-    d(35),
-    'shelter_match',
-  ),
-  table(
-    'habitats',
-    'land-water',
-    [
-      [['حيوان يعيش في الماء.', 'حيوان يعيش في الماي.'], 'whale'],
-      [['حيوان يعيش على اليابسة.', 'حيوان يعيش على اليابسة.'], 'zebra'],
-      [['نبات يعيش في الماء.', 'نبات ينبت في الماي.'], 'seaweed'],
-      [['نبات يعيش على اليابسة.', 'نبات ينبت على اليابسة.'], 'cactus'],
-    ],
-    [],
-    2,
-    'land-water',
-    d(35),
-    'classify_habitat',
-  ),
-  homes('habitats', 'animal-homes', HOMES.map(([animal, home]) => [animal, home]), 3, 'shelter-differs', d(30)),
-  sceneQ('habitats', 'sea-mistake', '', 'في شي غلط في البحر! منو اللي مو مكانه هني؟', SEA_MISTAKE, 'sea-mistake', d(25), 'habitat_mistake'),
-  sceneQ('habitats', 'polar-water', 'ضع (○) حول الحيوانات التي تعيش في الماء.', 'نحط دائرة على الحيوانات اللي تعيش في الماي، مو اللي على الثلج.', POLAR_WATER, 'polar-water', d(35), 'water_animals', 'ضع (○) حول الحيوانات التي تعيش في الماء:'),
-  color('habitats', 'land-water', ['line-lizard', 'line-palm', 'line-camel'], ['line-octopus', 'line-fish', 'line-coral'], 'land-water', d(25)),
-  marks('habitats', 'water-creatures', 'circle', 'حوط الكائنات الحية التي تعيش في الماء.', 'نحط دائرة على كل الكائنات الحية اللي تعيش في الماي.', [...IN_WATER, 'seaweed'], [...ON_LAND, ...LAND_PLANTS], 2, 2, 'land-water', d(25), 'water_animals', 'حوط الكائنات الحية التي تعيش في الماء:'),
+  // 1. ما أجزاء جسم الإنسان؟ (pages 32–34) ───────────────────────────────────
+  sceneQ('body', 'head', 'حدد على الرسم الرأس بوضع (○) حوله.', 'وين الراس؟ نحط عليه دائرة.', bodyCircling(['head']), 'body-places', d(10), 'body_parts', 'حدد على الرسم الجزء المطلوب بوضع (○) حوله:'),
+  sceneQ('body', 'legs', 'حدد على الرسم الرجلين بوضع (○) حولهما.', 'وين الريلين؟ نحط عليهم دائرة.', bodyCircling(['leg']), 'body-places', d(15), 'body_parts', 'حدد على الرسم الجزء المطلوب بوضع (○) حوله:'),
+  sceneQ('body', 'arms', 'حدد على الرسم الذراعين بوضع (○) حولهما.', 'وين الذراعين؟ نحط دائرة على الثنين.', bodyCircling(['arm', 'arm-2']), 'body-places', d(20), 'body_parts', 'حدد على الرسم الجزء المطلوب بوضع (○) حوله:'),
+  numberQ('body', 'labels', BODY, [[['الرأس', 'رقم واحد، الراس.'], 'head'], [['الذراع', 'رقم اثنين، الذراع.'], 'arm'], [['الرجل', 'رقم ثلاثة، الريل.'], 'leg']], 'body-parts', d(25), 'body_parts', 'ضع البيانات على الرسم بوضع الرقم المناسب:'),
+  numberQ('body', 'labels-belly', BODY, [[['البطن', 'رقم واحد، البطن.'], 'belly'], [['الرأس', 'رقم اثنين، الراس.'], 'head'], [['الذراع', 'رقم ثلاثة، الذراع.'], 'arm']], 'body-parts', d(25), 'body_parts', 'ضع البيانات على الرسم بوضع الرقم المناسب:'),
+  choose('body', 'top', 'أي جزء في أعلى جسم الإنسان؟', 'أي جزء فوق في جسمنا؟', 'body-boy', ['الرأس', 'الراس'], ['البطن', ['الرجل', 'الريل']], 'body-places', d(15), 'body_parts'),
+  word('body', 'different', 'يتكون جسم الإنسان من أجزاء', '.', 'مختلفة', 'متشابهة', 'جسم الإنسان أجزاء متشابهة؟ ولا مختلفة؟', 'body-parts', d(20), 'body_parts', false),
+  tf('body', 'different', 'يتكون جسم الإنسان من أجزاء مختلفة.', 'جسم الإنسان أجزاء مختلفة.', true, 'body-parts', d(10)),
+  tf('body', 'similar', 'يتكون جسم الإنسان من أجزاء متشابهة.', 'جسم الإنسان أجزاء كلها نفس الشي.', false, 'body-parts', d(20)),
+  tf('body', 'head-bottom', 'يقع الرأس في أسفل جسم الإنسان.', 'الراس تحت في جسمنا.', false, 'body-places', d(15)),
+  tf('body', 'belly-middle', 'يقع البطن في وسط جسم الإنسان.', 'البطن في نص جسمنا.', true, 'body-places', d(20)),
+  tf('body', 'only-two', 'أجزاء جسم الإنسان ذراع ورجل فقط.', 'جسمنا بس ذراع وريل.', false, 'body-parts', d(25)),
 
-  // 2. كيف نحمي أماكن عيش الكائنات الحية؟ ────────────────────────────────────
-  about(
-    'protect',
-    'harm-shown',
-    'tick',
-    'أي من السلوكيات الضارة التالية يوضحه الشكل؟',
-    'شنو السلوك الضار اللي في الصورة؟',
-    written('protect-harm-shown', [
-      ['دخان المصانع', 'دخان المصانع'],
-      ['قطع الأشجار', 'قطع الشجر'],
-      ['قلة الماء', 'قلة الماي'],
-      ['رمي النفايات', 'رمي الزبالة'],
-    ]),
-    HARM_SHOWN.map(([picture, n, fact]) => ({ picture: `pic:${picture}`, answer: `o${n + 1}`, fact })),
-    d(30),
-    'harm_behaviors',
-    true,
-  ),
-  tick('protect', 'protects', 'سلوك يحافظ على أماكن عيش الكائنات الحية:', 'أي سلوك يحمي الأماكن اللي تعيش فيها الكائنات الحية؟', PROTECTING, HARMING, 3, (right) => protectFact(right.id as PicId), d(20), 'protect_ways'),
-  tick('protect', 'harms', 'سلوك يضر أماكن عيش الكائنات الحية:', 'أي سلوك يضر الأماكن اللي تعيش فيها الكائنات الحية؟', HARMING, PROTECTING, 3, 'harm-behaviors', d(20), 'harm_behaviors'),
-  tick('protect', 'dirty-air', 'من أضرار الهواء غير النظيف على الإنسان:', 'الهوا الوصخ… شلون يضر الإنسان؟', ['cough-small'], ['harm-plant', 'harm-fish', 'harm-river'], 3, 'smoke-sick', d(35), 'harm_effects'),
-  tick('protect', 'clean-beach', 'الشاطئ المناسب للعب والسباحة:', 'أي شاطي نقدر نلعب ونسبح فيه؟', ['clean-beach'], ['dirty-beach'], 1, 'clean-beach', d(10), 'clean_places'),
-  tick('protect', 'harmed', 'صورة تمثل ضررا حدث للكائنات الحية:', 'أي صورة فيها ضرر صار للكائنات الحية؟', HARMED, UNHARMED, 2, (right) => harmedFact(right.id as PicId), d(20), 'harm_effects'),
-  about(
-    'protect',
-    'sort-waste',
-    'sort',
-    'في أي صندوق نضع هذه النفايات؟',
-    'في أي صندوق نحط هذي النفايات؟',
-    pics(['bin-paper', 'bin-plastic', 'bin-food']),
-    WASTE.map(([picture, bin, fact]) => ({ picture: `pic:${picture}`, answer: bin, fact })),
-    d(20),
-    'sort_waste',
-    true,
-  ),
-  choose(
-    'protect',
-    'burning',
-    'الصورة التي أمامك تسبب الضرر لـ:',
-    'حرق الزبالة اللي في الصورة… يضر شنو؟',
-    'burning-trash',
-    ['الهواء والتربة', 'الهوا والتربة'],
-    [['الماء والهواء', 'الماي والهوا'], ['التربة والهواء والماء', 'التربة والهوا والماي'], ['التربة والماء', 'التربة والماي']],
-    'burning',
-    d(50),
-    'harm_effects',
-  ),
-  choose(
-    'protect',
-    'dead-fish',
-    'ما السبب الذي أدى إلى هذه النتيجة؟',
-    'ليش ماتت هالسمكة؟ شنو السبب؟',
-    'dead-fish',
-    ['رمي النفايات في البحر', 'قط الزبالة في البحر'],
-    [['قلة الماء', 'قلة الماي'], ['الجو الحار', 'الجو الحار'], ['قلة الهواء', 'قلة الهوا']],
-    'dead-fish',
-    d(35),
-    'harm_causes',
-  ),
-  choose(
-    'protect',
-    'plants-harmed',
-    'ماذا يحدث للكائنات الحية الأخرى إذا تضررت النباتات؟',
-    'إذا النبات تضرر… شنو يصير للكائنات الثانية؟',
-    'dead-plants',
-    ['تمرض أو تموت', 'تمرض أو تموت'],
-    [['تكبر وتقوى', 'تكبر وتقوى'], ['لا يحدث لها شيء', 'ما يصير لها شي']],
-    'plants-harmed',
-    d(35),
-    'harm_effects',
-  ),
-  choose(
-    'protect',
-    'coughing',
-    'ماذا يسبب الهواء الملوث للإنسان؟',
-    'الهوا الملوث… شنو يسوي في الإنسان؟',
-    'coughing',
-    ['الأمراض وصعوبة التنفس', 'المرض وصعوبة التنفس'],
-    [['القوة والنشاط', 'القوة والنشاط'], ['النوم الهادئ', 'النوم الهادي']],
-    'smoke-sick',
-    d(25),
-    'harm_effects',
-  ),
-  choose(
-    'protect',
-    'oiled-bird',
-    'كيف تؤثر السلوكيات الضارة على الحيوان؟',
-    'السلوكيات الضارة… شلون تأثر على الحيوان؟',
-    'oiled-bird',
-    ['مرض الحيوانات وموتها', 'تمرض الحيوانات وتموت'],
-    [['تكبر الحيوانات بسرعة', 'تكبر الحيوانات بسرعة'], ['تبني الحيوانات بيوتا جديدة', 'تبني الحيوانات بيوت يديدة']],
-    'harm-animals',
-    d(35),
-    'harm_effects',
-  ),
-  choose(
-    'protect',
-    'turtle',
-    'لماذا تمرض السلحفاة؟',
-    'ليش السلحفاة تمرض؟',
-    'turtle-plastic',
-    ['تأكل النفايات وتظنها طعاما', 'تاكل الزبالة وتحسبها أكل'],
-    [['تسبح كثيرا', 'تسبح وايد'], ['تنام على الرمل', 'تنام على الرمل']],
-    'turtle-plastic',
-    d(45),
-    'harm_causes',
-  ),
-  word('protect', 'waste-harm', 'النفايات في أماكن عيش الكائنات الحية تسبب لها', '.', 'الضرر', 'الأمان', 'النفايات في الأماكن اللي تعيش فيها الكائنات الحية… تسبب لها الأمان؟ ولا الضرر؟', 'waste-harm', d(25), 'harm_behaviors', false),
-  word('protect', 'recycle', 'نحمي أرضنا من النفايات عن طريق', '.', 'إعادة تدويرها', 'رميها على الأرض', 'نحمي أرضنا من النفايات… بإعادة تدويرها؟ ولا برميها على الأرض؟', 'recycle', d(25), 'protect_ways'),
-  word('protect', 'plant', 'من طرق حماية أماكن عيش الكائنات الحية: استخدام الدراجة الهوائية و', 'النباتات.', 'زراعة', 'قطع', 'نحمي الأماكن اللي تعيش فيها الكائنات بالقاري، وبزراعة النباتات؟ ولا بقطعها؟', 'plant-trees', d(30), 'protect_ways'),
-  word('protect', 'bags', 'من طرق الحماية: استخدام الأكياس', '.', 'القماشية', 'البلاستيكية', 'من طرق الحماية… نستخدم الأكياس القماشية؟ ولا البلاستيكية؟', 'cloth-bag', d(30), 'protect_ways'),
-  word('protect', 'bike', 'نستخدم', 'لنحمي الهواء من الدخان.', 'الدراجة الهوائية', 'السيارات', 'عشان نحمي الهوا من الدخان، نستخدم السيارات؟ ولا القاري؟', 'bike', d(20), 'protect_ways', false),
-  word('protect', 'bin', 'نرمي النفايات في', '.', 'المكان المخصص لها', 'الشارع', 'وين نقط الزبالة؟ في المكان المخصص لها؟ ولا في الشارع؟', 'put-in-bin', d(10), 'protect_ways'),
-  tf('protect', 'smoke-sick', 'دخان المصانع يسبب المرض للإنسان.', 'دخان المصانع يمرض الإنسان.', true, 'smoke-sick', d(15), 'factory-art'),
-  tf('protect', 'planting', 'زراعة النباتات تحمي أماكن عيش الكائنات الحية من الضرر.', 'زراعة النباتات تحمي الأماكن اللي تعيش فيها الكائنات الحية من الضرر.', true, 'plant-trees', d(20), 'farmer'),
-  tf('protect', 'smoke-keeps', 'دخان المصانع يحافظ على أماكن عيش الكائنات الحية.', 'دخان المصانع يحافظ على الأماكن اللي تعيش فيها الكائنات الحية.', false, 'smoke-sick', d(25)),
-  tf('protect', 'recycling-helps', 'إعادة تدوير النفايات تساعدنا.', 'إعادة تدوير النفايات… تساعدنا.', true, 'recycle', d(15)),
-  tf('protect', 'smoke-harms', 'دخان المصانع يسبب ضررا لأماكن عيش الكائنات الحية.', 'دخان المصانع يضر الأماكن اللي تعيش فيها الكائنات الحية.', true, 'harm-behaviors', d(20), 'factory-art'),
-  tf('protect', 'sorting', 'نحمي أرضنا عن طريق فرز النفايات لإعادة تدويرها.', 'نحمي أرضنا لما نفرز النفايات… عشان نعيد تدويرها.', true, 'recycle', d(25), 'recycle-bins'),
-  tf('protect', 'cutting-protects', 'قطع الأشجار يحمي أماكن عيش الكائنات الحية.', 'قطع الشجر يحمي الأماكن اللي تعيش فيها الكائنات الحية.', false, 'plant-trees', d(20), 'cutting-small'),
-  tf('protect', 'park-litter', 'رمي النفايات في الأماكن العامة سلوك صحيح.', 'رمي الزبالة في الأماكن العامة… سلوك صح.', false, 'put-in-bin', d(15)),
-  tf('protect', 'bike-air', 'استخدام الدراجة الهوائية بدلا من السيارات يحمي الهواء.', 'لما نستخدم القاري بدال السيارة، نحمي الهوا.', true, 'bike', d(25), 'bike-art'),
-  tf('protect', 'plants-harmed', 'إذا تضررت النباتات تمرض أو تموت الكائنات الحية الأخرى.', 'إذا النبات تضرر… الكائنات الحية الثانية تمرض أو تموت.', true, 'plants-harmed', d(35)),
+  // 2. كيف نرى الأشياء؟ (pages 35–38) ────────────────────────────────────────
+  tick('sight', 'organ', 'العضو الخاص بحاسة البصر:', 'أي عضو نشوف فيه؟', ['eye'], others('eye'), 3, 'eye-sight', d(10), 'sense_organ'),
+  tick('sight', 'good', 'السلوك الصحيح للمحافظة على العين:', 'أي سلوك يحمي العين؟', EYE_GOOD, EYE_BAD, 3, 'eye-care', d(20), 'sense_care'),
+  tick('sight', 'harm', 'سلوك يضر العين:', 'أي سلوك يضر العين؟', EYE_BAD, EYE_GOOD, 2, 'eye-harm', d(20), 'sense_harm'),
+  marks('sight', 'harms', 'circle', 'حدد الأشياء التي تضر بحاسة البصر.', 'شنو اللي يضر العين؟ نحط دائرة عليه.', ['sun', 'tablet', 'tv'], ['glasses', 'tap'], 2, 2, 'eye-harm', d(25), 'sense_harm', 'حدد الأشياء التي تضر بحاسة البصر وذلك بوضع (○) حولها:'),
+  word('sight', 'sense', 'نرى الأشياء حولنا عن طريق حاسة', '.', 'البصر', 'السمع', 'نشوف الأشياء بحاسة السمع؟ ولا البصر؟', 'eye-sight', d(15), 'sense_organ', false),
+  word('sight', 'screens', 'الاقتراب من الشاشات من السلوكيات التي', 'العين.', 'تضر', 'تنفع', 'القرب من الشاشات يضر العين؟ ولا ينفعها؟', 'eye-harm', d(20), 'sense_harm'),
+  tf('sight', 'eye-organ', 'العين هي العضو الخاص بحاسة البصر.', 'العين هي عضو البصر.', true, 'eye-sight', d(10)),
+  tf('sight', 'see-nose', 'نرى الأشياء من حولنا بواسطة الأنف.', 'نشوف الأشياء بالخشم.', false, 'eye-sight', d(15)),
+  tf('sight', 'mouth', 'العضو المسؤول عن حاسة البصر هو الفم.', 'نشوف بالفم.', false, 'eye-sight', d(15)),
+  tf('sight', 'sunglasses', 'من طرق المحافظة على العين ارتداء النظارة الشمسية.', 'النظارة الشمسية تحمي العين.', true, 'eye-care', d(15)),
+  tf('sight', 'tablet-close', 'يجب أن يكون الجهاز اللوحي قريبا جدا من العين.', 'لازم الآيباد يكون لاصق بعيوننا.', false, 'eye-harm', d(20)),
+
+  // 3. كيف نسمع الأصوات؟ (pages 39–42) ───────────────────────────────────────
+  tick('hearing', 'organ', 'العضو الخاص بحاسة السمع:', 'أي عضو نسمع فيه؟', ['ear'], others('ear'), 3, 'ear-hearing', d(10), 'sense_organ'),
+  tick('hearing', 'harm', 'السلوك الذي قد يسبب الضرر للأذن:', 'أي سلوك يضر الأذن؟', EAR_BAD, EAR_GOOD, 2, 'ear-harm', d(20), 'sense_harm'),
+  tick('hearing', 'good', 'السلوك الصحيح للمحافظة على الأذن:', 'أي سلوك يحمي الأذن؟', EAR_GOOD, EAR_BAD, 2, 'ear-care', d(20), 'sense_care'),
+  tick('hearing', 'makes-sound', 'شيء نسمع صوته:', 'أي شي نسمع صوته؟', ['bell', 'bird-sing', 'police-car', 'cat'], ['flower', 'stone', 'teddy'], 2, 'ear-hearing', d(15), 'sense_use'),
+  marks('hearing', 'loud', 'circle', 'حوط الصوت الذي يزعج حاسة السمع.', 'أي صوت يزعج الأذن؟ نحط عليه دائرة.', ['motorbike', 'megaphone', 'siren'], ['bird-sing', 'music', 'cat'], 2, 2, 'ear-harm', d(25), 'sense_harm', 'حوط الصوت الذي يزعج حاسة السمع في الصور التالية:'),
+  choose('hearing', 'headphones', 'ماذا تفعل لتحافظ على أذنيك عند استخدام السماعات؟', 'وقت السماعات، شنو نسوي عشان نحمي الأذن؟', 'ear-headphones', ['أستخدم صوتا معتدلا', 'نخلي الصوت واطي'], [['أرفع الصوت كثيرا', 'نعلي الصوت وايد'], ['أستخدمها طوال اليوم', 'نلبسها طول اليوم']], 'ear-care', d(25), 'sense_care'),
+  word('hearing', 'organ', 'العضو المسؤول عن حاسة السمع يسمى', '.', 'الأذن', 'العين', 'عضو السمع اسمه العين؟ ولا الأذن؟', 'ear-hearing', d(10), 'sense_organ', false),
+  tf('hearing', 'ear-organ', 'الأذن هي العضو الخاص بحاسة السمع.', 'الأذن هي عضو السمع.', true, 'ear-hearing', d(10)),
+  tf('hearing', 'hear-eye', 'نسمع الأشياء من حولنا بواسطة العين.', 'نسمع الأصوات بالعين.', false, 'ear-hearing', d(15)),
+  tf('hearing', 'loud', 'سماع الأصوات العالية من السلوكيات التي تضر الأذن.', 'الصوت العالي يضر الأذن.', true, 'ear-harm', d(15)),
+  tf('hearing', 'tissue', 'من طرق المحافظة على الأذن تنظيفها بمنديل.', 'ننظف الأذن بمنديل.', true, 'ear-care', d(20)),
+  tf('hearing', 'smell-sounds', 'نتعرف على أصوات الأشياء حولنا عن طريق حاسة الشم.', 'نعرف الأصوات بحاسة الشم.', false, 'ear-hearing', d(20)),
+
+  // 4. كيف تساعدنا حاسة الشم؟ (pages 43–46) ─────────────────────────────────
+  tick('smell', 'organ', 'العضو الخاص بحاسة الشم:', 'أي عضو نشم فيه؟', ['nose'], others('nose'), 3, 'nose-smell', d(10), 'sense_organ'),
+  tick('smell', 'harm', 'سلوك يضر الأنف:', 'أي سلوك يضر الخشم؟', NOSE_BAD, NOSE_GOOD, 2, 'nose-harm', d(20), 'sense_harm'),
+  tick('smell', 'good', 'سلوك يحافظ على الأنف:', 'أي سلوك يحمي الخشم؟', NOSE_GOOD, NOSE_BAD, 2, 'nose-care', d(20), 'sense_care'),
+  tick('smell', 'mask', 'شيء يساعدنا في المحافظة على حاسة الشم:', 'شنو يحمي الخشم من الغبار؟', ['mask'], ['gloves', 'helmet', 'glasses'], 3, 'nose-care', d(20), 'sense_care'),
+  tick('smell', 'nice', 'أي من هذه الروائح جميلة؟', 'أي ريحة حلوة؟', ['rose'], ['garbage', 'smoke'], 2, 'smells', d(10), 'sense_use'),
+  word('smell', 'sense', 'نتعرف على روائح الأشياء حولنا عن طريق حاسة', '.', 'الشم', 'السمع', 'نعرف الروايح بحاسة الشم؟ ولا السمع؟', 'nose-smell', d(15), 'sense_organ'),
+  word('smell', 'smoke', 'شم دخان السيارات من السلوكيات التي', 'الأنف.', 'تضر', 'تنفع', 'دخان السيارات يضر الخشم؟ ولا ينفعه؟', 'nose-harm', d(20), 'sense_harm'),
+  tf('smell', 'nose-hearing', 'الأنف هو العضو الخاص بحاسة السمع.', 'الخشم هو عضو السمع.', false, 'nose-smell', d(15)),
+  tf('smell', 'smell-nose', 'نشم الأشياء من حولنا بواسطة الأنف.', 'نشم الأشياء بالخشم.', true, 'nose-smell', d(10)),
+  tf('smell', 'smell-helps', 'حاسة الشم تساعدنا في التعرف على روائح الأشياء حولنا.', 'حاسة الشم تعرفنا على الروايح.', true, 'nose-smell', d(15)),
+  tf('smell', 'danger', 'من السلوكيات غير السليمة التي تضر الأنف شم الروائح الخطرة.', 'الروايح الخطرة تضر الخشم.', true, 'nose-harm', d(20)),
+
+  // 5. كيف نكتشف الأشياء بحاسة اللمس؟ (pages 47–51) ──────────────────────────
+  tick('touch', 'organ', 'العضو الخاص بحاسة اللمس:', 'أي عضو نلمس فيه؟', ['hand'], others('hand'), 3, 'hand-touch', d(10), 'sense_organ'),
+  tick('touch', 'soft', 'شيء ملمسه ناعم:', 'أي شي ملمسه ناعم؟', ['feather'], ['stone', 'cactus', 'wood'], 3, 'textures', d(15), 'textures'),
+  tick('touch', 'squishy', 'شيء ملمسه طري:', 'أي شي ملمسه طري؟', ['teddy', 'sponge'], ['stone', 'pencil', 'book'], 3, 'textures', d(20), 'textures'),
+  tick('touch', 'rough', 'شيء ملمسه خشن:', 'أي شي ملمسه خشن؟', ['cactus', 'wood'], ['feather', 'teddy', 'sponge'], 3, 'textures', d(20), 'textures'),
+  tick('touch', 'harm', 'سلوك يضر اليد:', 'أي سلوك يضر اليد؟', HAND_BAD, CARING, 2, 'hand-care', d(20), 'sense_harm'),
   table(
-    'protect',
-    'harms',
+    'touch',
+    'textures',
     [
-      [['سلوك يضر الهواء.', 'سلوك يضر الهوا.'], 'factory-smoke'],
-      [['سلوك يضر الماء.', 'سلوك يضر الماي.'], 'water-trash'],
-      [['سلوك يضر النباتات.', 'سلوك يضر النباتات.'], 'tree-cutting'],
-      [['سلوك يضر الأماكن العامة.', 'سلوك يضر الأماكن العامة.'], 'park-litter'],
+      [['شيء ملمسه ناعم.', 'شي ملمسه ناعم.'], 'feather'],
+      [['شيء ملمسه خشن.', 'شي ملمسه خشن.'], 'cactus'],
+      [['شيء ملمسه طري.', 'شي ملمسه طري.'], 'teddy'],
+      [['شيء ملمسه قاس.', 'شي ملمسه قاسي.'], 'stone'],
+      [['شيء ملمسه بارد جدا.', 'شي بارد وايد.'], 'ice'],
+      [['شيء ملمسه ساخن جدا.', 'شي حار وايد.'], 'tea'],
     ],
     [],
-    2,
-    'harm-behaviors',
-    d(40),
-    'harm_behaviors',
+    3,
+    'textures',
+    d(30),
+    'textures',
+    'صنف الصور التالية حسب الملمس وذلك بوضع الرقم المناسب لها في الجدول التالي:',
   ),
+  choose('touch', 'hot', 'ماذا تفعل إذا أردت لمس شيء ساخن؟', 'إذا نبي نلمس شي حار، شنو نسوي؟', 'hand-hot', ['أستخدم قفازات أو أطلب المساعدة', 'نلبس قفازات أو نطلب مساعدة'], [['ألمسه بيدي مباشرة', 'نلمسه بإيدنا على طول'], ['أضغط عليه بقوة', 'نضغط عليه بقوة']], 'hand-care', d(20), 'sense_care'),
+  word('touch', 'soap', 'من طرق المحافظة على اليد غسلها بالماء و', '.', 'الصابون', 'الزيت', 'نغسل ايدينا بالماي والزيت؟ ولا الصابون؟', 'hand-care', d(15), 'sense_care', false),
+  tf('touch', 'eye-touch', 'العين هي العضو الخاص بحاسة اللمس.', 'العين هي عضو اللمس.', false, 'hand-touch', d(15)),
+  tf('touch', 'hand', 'نلمس الأشياء من حولنا بواسطة اليد.', 'نلمس الأشياء بإيدنا.', true, 'hand-touch', d(10)),
+  tf('touch', 'same', 'ملمس الأشياء حولنا متشابه.', 'كل الأشياء ملمسها نفس الشي.', false, 'textures', d(20)),
+  tf('touch', 'rock', 'الصخور ملمسها قاس.', 'الصخر ملمسه قاسي.', true, 'textures', d(15)),
+  tf('touch', 'mitts', 'لبس القفازات القماشية عند لمس الأشياء الساخنة يحافظ على اليد.', 'القفازات تحمي إيدنا من الحار.', true, 'hand-care', d(20)),
+
+  // 6. كيف نعرف طعم الأشياء؟ (pages 52–56) ─────────────────────────────────
+  tick('taste', 'organ', 'العضو الخاص بحاسة التذوق:', 'أي عضو نذوق فيه؟', ['tongue'], others('tongue'), 3, 'tongue-taste', d(10), 'sense_organ'),
+  tick('taste', 'sour', 'أحد الأطعمة التالية طعمه حامض:', 'أي أكل طعمه حامض؟', ['lemon'], ['ice-cream', 'candy', 'cookie'], 3, 'tastes', d(15), 'tastes'),
+  tick('taste', 'bitter', 'أحد الأطعمة التالية طعمه مر:', 'أي شي طعمه مر؟', ['coffee'], ['milk', 'bread', 'grapes'], 3, 'tastes', d(20), 'tastes'),
+  tick('taste', 'salty', 'أحد الأطعمة التالية طعمه مالح:', 'أي أكل طعمه مالح؟', ['cheese', 'salt', 'fries'], ['orange', 'ice-cream', 'chocolate'], 3, 'tastes', d(20), 'tastes'),
+  tick('taste', 'sweet', 'أحد الأطعمة التالية طعمه حلو:', 'أي أكل طعمه حلو؟', ['candy', 'banana', 'donut'], ['olives', 'lemon', 'fries'], 3, 'tastes', d(15), 'tastes'),
+  tick('taste', 'harm', 'سلوك يضر اللسان:', 'أي سلوك يضر اللسان؟', TONGUE_BAD, CARING, 2, 'tongue-care', d(20), 'sense_harm'),
   table(
-    'protect',
-    'protect-ways',
+    'taste',
+    'tastes',
     [
-      [['نزرع النباتات.', 'نزرع النباتات.'], 'farmer'],
-      [['نرمي النفايات في المكان المخصص لها.', 'نقط الزبالة في مكانها.'], 'boy-bin'],
-      [['نستخدم الأكياس القماشية.', 'نستخدم أكياس القماش.'], 'cloth-bag'],
-      [['نستخدم الدراجة الهوائية.', 'نستخدم القاري.'], 'cyclists'],
-      [['نفرز النفايات لإعادة تدويرها.', 'نفرز النفايات عشان نعيد تدويرها.'], 'recycle-bins'],
+      [['طعمه حلو.', 'طعمه حلو.'], 'donut'],
+      [['طعمه مر.', 'طعمه مر.'], 'coffee'],
+      [['طعمه حامض.', 'طعمه حامض.'], 'lemon'],
+      [['طعمه مالح.', 'طعمه مالح.'], 'fries'],
     ],
     [],
-    2,
-    'recycle',
+    3,
+    'tastes',
     d(30),
-    'protect_ways',
+    'tastes',
+    'صنف الأطعمة التالية حسب طعمها وذلك بوضع الرقم المناسب لها في الجدول التالي:',
   ),
-  numberQ(
-    'protect',
-    'harm-places',
-    HARM_SCENE,
+  choose('taste', 'new-food', 'أي مما يلي يمثل سلوكا صحيحا عند تجربة طعام جديد؟', 'إذا جربنا أكل يديد، شنو الصح؟', 'tongue-hot', ['أتذوقه بحذر أولا', 'نذوقه شوي شوي أول'], [['آكله بسرعة', 'ناكله بسرعة'], ['أرميه', 'نقطه']], 'new-food', d(20), 'sense_care'),
+  word('taste', 'hot', 'من طرق المحافظة على اللسان عدم تناول الطعام', '.', 'الساخن', 'البارد', 'نحمي اللسان من الأكل البارد؟ ولا الحار وايد؟', 'tongue-care', d(20), 'sense_care'),
+  tf('taste', 'tongue', 'اللسان هو العضو الخاص بحاسة التذوق.', 'اللسان هو عضو التذوق.', true, 'tongue-taste', d(10)),
+  tf('taste', 'nose', 'نتذوق طعم الأشياء من حولنا بواسطة الأنف.', 'نذوق الأكل بالخشم.', false, 'tongue-taste', d(15)),
+  tf('taste', 'differ', 'مذاق الأطعمة من حولنا مختلف.', 'طعم الأكل يختلف.', true, 'tastes', d(15)),
+  tf('taste', 'cold', 'من طرق المحافظة على اللسان عدم تناول الطعام البارد.', 'نحمي اللسان إذا ما كلنا الأكل البارد.', false, 'tongue-care', d(25)),
+
+  // 7. ماذا نأكل؟ (pages 57–60) ─────────────────────────────────────────────
+  tick('eating', 'healthy', 'طعام صحي:', 'أي أكل صحي؟', HEALTHY, UNHEALTHY, 3, 'healthy', d(10), 'healthy_food'),
+  tick('eating', 'unhealthy', 'طعام غير صحي:', 'أي أكل مو صحي؟', UNHEALTHY, HEALTHY, 3, 'unhealthy', d(15), 'healthy_food'),
+  tick('eating', 'result', 'أحد مظاهر تناول الطعام الصحي:', 'أي صورة تبين الأكل الصحي؟', ['kid-running', 'kid-happy'], ['kid-sick', 'kid-tired'], 2, 'healthy-helps', d(20), 'food_effects'),
+  marks('eating', 'sick', 'circle', 'حوط الصور التي تبين نتيجة تناول غذاء غير صحي.', 'الأكل غير الصحي شنو يسوي فينا؟ نحط دائرة على صوره.', ['kid-sick', 'kid-tired'], ['kid-running', 'kid-happy'], 2, 2, 'unhealthy-sick', d(25), 'food_effects', 'حوط الصور التي تبين نتيجة تناول غذاء غير صحي:'),
+  choose('eating', 'benefit', 'ماذا يفعل الغذاء الصحي لأجسامنا؟', 'الأكل الصحي، شنو يسوي فينا؟', 'kid-running', ['يساعدنا على النمو والنشاط', 'يكبرنا ويعطينا نشاط'], [['يجعلنا نمرض', 'يمرضنا'], ['يشعرنا بالتعب', 'يتعبنا']], 'healthy-helps', d(20), 'food_effects'),
+  word('eating', 'soda', 'المشروبات الغازية من الأطعمة', '.', 'غير الصحية', 'الصحية', 'المشروبات الغازية صحية؟ ولا مو صحية؟', 'unhealthy', d(15), 'healthy_food', false),
+  word('eating', 'active', 'الأطعمة الصحية تساعدنا على النمو وتعطينا', '.', 'نشاطا', 'كسلا', 'الأكل الصحي يعطينا نشاط؟ ولا كسل؟', 'healthy-helps', d(15), 'food_effects'),
+  word('eating', 'diseases', 'كثرة تناول الأطعمة غير الصحية تسبب', '.', 'الأمراض', 'الصحة', 'كثرة الأكل غير الصحي تجيب الصحة؟ ولا الأمراض؟', 'unhealthy-sick', d(20), 'food_effects', false),
+  tf('eating', 'fruit', 'الفواكه والخضار من الأطعمة الصحية.', 'الفواكه والخضار أكل صحي.', true, 'healthy', d(10)),
+  tf('eating', 'growth', 'الأطعمة الصحية تساعدنا على النمو.', 'الأكل الصحي يكبرنا.', true, 'healthy-helps', d(15)),
+  tf('eating', 'soda', 'المشروبات الغازية من الأطعمة الصحية.', 'المشروبات الغازية أكل صحي.', false, 'unhealthy', d(15)),
+  tf('eating', 'sweets-only', 'أكل الحلويات فقط مفيد للجسم.', 'إذا كلنا بس حلاوة، نصير أقوى.', false, 'unhealthy-sick', d(20)),
+
+  // 8. ما الأطعمة الصالحة للأكل؟ (pages 61–64) ──────────────────────────────
+  tick('edible', 'preserved', 'من الأطعمة المحفوظة التي نأكلها:', 'أي أكل محفوظ؟', ['can'], ['lettuce', 'grapes', 'meat'], 3, 'edible-kinds', d(20), 'edible_kinds'),
+  tick('edible', 'no-fridge', 'طعام صالح للأكل لا يحتاج إلى تبريد:', 'أي أكل ما يبيله ثلاجة؟', ['can', 'cookie', 'chocolate'], ['cucumber', 'milk', 'strawberry'], 3, 'edible-kinds', d(25), 'edible_kinds'),
+  tick('edible', 'spoils-fast', 'طعام طازج يفسد بسرعة إذا ترك خارج الثلاجة:', 'أي أكل يخرب بسرعة برا الثلاجة؟', ['strawberry', 'milk', 'fish'], ['cookie', 'chocolate', 'can'], 3, 'fridge', d(30), 'edible_kinds'),
+  tick('edible', 'sick-sign', 'من أضرار تناول الطعام الفاسد:', 'الأكل الخربان، شنو يسوي فينا؟', ['sick-stomach', 'sick-nausea', 'sick-appetite'], ['kid-running', 'kid-happy'], 2, 'spoiled-sick', d(20), 'spoiled_effects'),
+  marks('edible', 'inedible', 'circle', 'حدد الطعام غير الصالح للأكل بوضع (○) حوله.', 'أي أكل خربان؟ نحط عليه دائرة.', ['bad-banana', 'bad-cheese', 'bad-apple'], ['ok-milk', 'ok-eggs', 'ok-chicken'], 2, 2, 'inedible', d(20), 'spoiled_signs', 'حدد على الرسم الطعام غير الصالح للأكل بوضع (○) حوله:'),
+  about(
+    'edible',
+    'kind',
+    'choose',
+    'هذا الطعام:',
+    'هالأكل، شنو نوعه؟',
+    written('edible-kind', ['طازج', 'محفوظ', ['فاسد', 'خربان'], 'منتهي الصلاحية']),
     [
-      [['أضرار التربة.', 'رقم واحد… أضرار التربة.'], 'soil'],
-      [['أضرار الهواء.', 'رقم اثنين… أضرار الهوا.'], 'air'],
-      [['أضرار الماء.', 'رقم ثلاثة… أضرار الماي.'], 'water'],
+      { picture: 'pic:food-fresh', answer: 'o1', fact: 'edible-kinds' },
+      { picture: 'pic:food-preserved', answer: 'o2', fact: 'edible-kinds' },
+      { picture: 'pic:food-spoiled', answer: 'o3', fact: 'inedible' },
+      { picture: 'pic:food-expired', answer: 'o4', fact: 'inedible' },
     ],
-    'harm-places',
-    d(45),
+    d(30),
+    'edible_kinds',
+    true,
   ),
-  sceneQ(
-    'protect',
-    'litter-desert',
-    'حوط في الصورة ثلاثة أشياء تسبب ضررا في هذا المكان.',
-    'رحلة في البر، بس في أشياء تضر المكان. نلقى ثلاثة منها ونحط عليها دائرة.',
-    LITTER_DESERT,
-    'litter-harm',
-    d(35),
-    'harm_behaviors',
-    'حوط في الصورة الأشياء التي تسبب ضررا في هذا المكان:',
-  ),
-  marks('protect', 'harmed', 'cross', '', null, HARMED, [...UNHARMED, 'farmer'], 2, 1, 'harm-animals', d(25), 'harm_effects'),
-  marks('protect', 'protect-ways', 'circle', '', 'نحط دائرة على الصور اللي نحمي فيها الأماكن اللي تعيش فيها الكائنات الحية.', PROTECTING, HARMING, 2, 2, 'recycle', d(25), 'protect_ways'),
-  marks('protect', 'harmful', 'circle', 'حوط الصور التي تبين سلوكيات تضر أماكن عيش الكائنات الحية.', 'هالمرة نحط دائرة على الصور اللي فيها سلوك يضر.', HARMING, PROTECTING, 2, 2, 'harm-behaviors', d(25), 'harm_behaviors', 'حوط الصور التي تبين سلوكيات تضر أماكن عيش الكائنات الحية:'),
+  word('edible', 'mold', 'الأطعمة غير الصالحة يوجد عليها', '.', 'عفن', 'ماء', 'الأكل الخربان يكون عليه ماي؟ ولا عفن؟', 'inedible', d(15), 'spoiled_signs'),
+  word('edible', 'cooling', 'نحافظ على الأطعمة الطازجة بـ', '.', 'التبريد', 'التسخين', 'نحافظ على الأكل الطازج بالتبريد؟ ولا التسخين؟', 'fridge', d(20), 'edible_kinds'),
+  word('edible', 'sick', 'تناول الطعام الفاسد يسبب', '.', 'المرض', 'الصحة', 'الأكل الخربان يجيب الصحة؟ ولا المرض؟', 'spoiled-sick', d(15), 'spoiled_effects', false),
+  tf('edible', 'fridge', 'الأطعمة الطازجة تحتاج إلى تبريد كي لا تفسد بسرعة.', 'الأكل الطازج يبيله ثلاجة عشان ما يخرب.', true, 'fridge', d(15)),
+  tf('edible', 'vomit', 'التقيؤ والحمى من مظاهر تناول طعام صالح للأكل.', 'الاستفراغ والصخونة من الأكل الزين.', false, 'spoiled-sick', d(25)),
+  tf('edible', 'kinds', 'تصنف الأطعمة غير الصالحة للأكل إلى فاسدة ومحفوظة.', 'الأكل الخربان نوعين: فاسد ومحفوظ.', false, 'inedible', d(30)),
+  tf('edible', 'mold-expired', 'وجود العفن على الطعام علامة على أنه طعام فاسد.', 'العفن على الأكل يعني إنه خربان.', true, 'inedible', d(20)),
 ]
-
-/** The explanation for a protecting picture. */
-function protectFact(id: PicId): FactId {
-  if (id === 'bike-art' || id === 'cyclists') return 'bike'
-  if (id === 'farmer') return 'plant-trees'
-  if (id === 'cloth-bag') return 'cloth-bag'
-  if (id === 'recycle-bins') return 'recycle'
-  return 'put-in-bin'
-}
-
-/** The explanation for a picture of harm. */
-function harmedFact(id: PicId): FactId {
-  if (id === 'smoke-land') return 'smoke-sick'
-  if (id === 'dead-trees' || id === 'dead-plants') return 'plants-harmed'
-  if (id === 'turtle-plastic') return 'turtle-plastic'
-  return 'harm-animals'
-}
 
 // ── Narration ─────────────────────────────────────────────────────────────
 
 /** Maryam's lines for the moments around the questions, shared by both copies. */
 export const AR_LINES = {
   welcome: [
-    'حياكم! اليوم بنعرف وين تعيش الكائنات الحية… وشلون نحميها.',
-    'أهلا وسهلا! من البحر للبر… يلا نستكشف.',
-    'مستعدين؟ البر والبحر ينطرونا!',
+    'حياكم! اليوم بنتعرف على جسمنا وحواسنا الخمس.',
+    'أهلا وسهلا! نشوف، ونسمع، ونشم، ونلمس، ونذوق. يلا نبدأ!',
+    'مستعدين؟ جسمنا وأكلنا ينطرونا!',
   ],
   'test-intro': ['هذا نموذج اختبار… مثل ورقة المدرسة بالضبط.', 'يلا نجرب الاختبار… سؤال ورا سؤال، وعلى راحتنا.'],
   /** A board (a table, the homes, the numbers): a wrong number was tried. */
-  'board-wrong': ['لا مو هذا… نجرب غيره.', 'مو هني مكانه!', 'نطالع مرة ثانية على مهل.'],
+  'board-wrong': ['نجرب رقم غيره!', 'مو هني مكانه!', 'نطالع مرة ثانية على مهل.'],
   /** A board, a picture or a colouring that missed: before the explanation. */
   review: ['نطالع الحل الصح سوا…', 'هذا هو الحل… ونتعلم منه.', 'خلنا نشوف الجواب الصح مع بعض.'],
   /** A wrong choice: a kind word, then the right answer and the explanation. */
   retry: [
-    'ما عليه، الغلط يعلمنا.',
+    'الغلط يعلمنا!',
     'قربنا وايد! هذا هو الصح.',
-    'هالمرة لا… بس الحين عرفناها.',
+    'الحين عرفناها صح!',
     'عادي، حتى العلماء يغلطون!',
-    'شوي شوي… ونصير أشطر.',
+    'شوي شوي ونصير أشطر.',
     'المحاولة حلوة… والصح هذا.',
     'كل غلطة تعلمنا درس جديد.',
   ],
@@ -1241,16 +959,14 @@ export const AR_LINES = {
     'طلع صح!',
     'صح وألف صح!',
   ],
-  'cheer-habitats': ['عرفنا وين يعيش!', 'حتى السمك فرحان!'],
-  'cheer-protect': ['الأرض تقول: شكرا!', 'البحر صار أنظف!', 'جذي نحمي بيئتنا!'],
+  'cheer-senses': ['حواسنا الخمس شغالة!', 'جسمنا نعرفه زين!'],
+  'cheer-food': ['أكل صحي وجواب صحي!', 'جذي نختار أكلنا صح!'],
   'cheer-scene': ['عيون صقر!', 'ما فاتنا شي!'],
-  'cheer-homes': ['كل حيوان رجع بيته!', 'البيوت كلها صح!'],
   'cheer-numbers': ['الأرقام كلها بمكانها!', 'ولا رقم غلط!'],
-  'cheer-color': ['ألوان حلوة… وكلها صح!'],
   /** Three, then five right answers running. */
   'streak-3': ['ثلاثة على التوالي… يا سلام!', 'ثلاثة صح والرابع ياي!'],
   'streak-5': ['خمسة على التوالي… شي ولا أروع!', 'خمسة صح ورا بعض! نجم العلوم!'],
-  'done-great': ['خلصنا الجولة ونتيجتنا تبيض الوجه!', 'كل النجوم! البر والبحر فرحانين.'],
+  'done-great': ['خلصنا الجولة ونتيجتنا تبيض الوجه!', 'كل النجوم! حواسنا كلها فرحانة.'],
   'done-good': ['زين ما سوينا! ومرة ثانية نصير أحسن.', 'خلصنا الجولة… والمرة الياية نجمع نجوم أكثر.'],
 } as const satisfies Record<string, readonly string[]>
 
@@ -1297,11 +1013,9 @@ export const RETRIES: Line[] = arLines('retry')
 
 /** Cheers made for this kind of question: its board, its picture, its lesson. */
 export function ownCheers(question: Pick<Question, 'format' | 'topic'>): Line[] {
-  const groups: ArGroup[] = [question.topic === 'habitats' ? 'cheer-habitats' : 'cheer-protect']
+  const groups: ArGroup[] = [question.topic === 'eating' || question.topic === 'edible' ? 'cheer-food' : 'cheer-senses']
   if (question.format === 'scene') groups.push('cheer-scene')
-  if (question.format === 'homes') groups.push('cheer-homes')
   if (question.format === 'table' || question.format === 'number') groups.push('cheer-numbers')
-  if (question.format === 'color') groups.push('cheer-color')
   return groups.flatMap(arLines)
 }
 
@@ -1330,9 +1044,12 @@ export function voiced(text: string): string {
 
 export function audioCues(): AudioCue[] {
   const cues: AudioCue[] = [
-    ...(Object.keys(ASK_LINES) as Format[]).flatMap((format) => ASK_LINES[format].map((text, n) => ({ id: clip.line(format, n), text }))),
+    // Only the styles this test asks: the engine keeps the others (homes, sorting, colouring) for later tests.
+    ...(Object.keys(ASK_LINES) as Format[])
+      .filter((format) => QUESTIONS.some((question) => question.format === format))
+      .flatMap((format) => ASK_LINES[format].map((text, n) => ({ id: clip.line(format, n), text }))),
     ...[...SPOKEN].map(([id, text]) => ({ id, text })),
-    ...(Object.keys(FACTS) as FactId[]).map((id) => ({ id: clip.fact(id), text: FACTS[id].say })),
+    ...(FACTS_SPOKEN ? (Object.keys(FACTS) as FactId[]).map((id) => ({ id: clip.fact(id), text: FACTS[id].say })) : []),
     ...(Object.keys(AR_LINES) as ArGroup[]).flatMap((group) => arLines(group).map((line) => ({ id: line.clip, text: line.text }))),
     ...(Object.keys(YOU_LINES) as Audience[]).flatMap((audience) =>
       (Object.keys(YOU_LINES[audience]) as YouGroup[]).flatMap((group) => youLines(audience, group).map((line) => ({ id: line.clip, text: line.text }))),
@@ -1351,7 +1068,7 @@ export function questionClips(question: Question): string[] {
     ...question.ask.slice(1),
     ...question.options.flatMap((option) => (option.clip ? [option.clip] : [])),
     ...rows.flatMap((row) => (row.clip ? [row.clip] : [])),
-    ...[question.fact, ...subjectFacts, ...drawFacts].map(clip.fact),
+    ...(FACTS_SPOKEN ? [question.fact, ...subjectFacts, ...drawFacts].map(clip.fact) : []),
   ]
 }
 

@@ -14,7 +14,7 @@ const page = (title) => `<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${title}</title>
-<meta name="description" content="نسخة تجريبية لاختبار العلوم الثاني للصف الأول: أين تعيش الكائنات الحية؟ وكيف نحمي أماكن عيشها؟">
+<meta name="description" content="نسخة تجريبية لاختبار العلوم الثالث للصف الأول: أجزاء جسم الإنسان، والحواس الخمس، وماذا نأكل، والأطعمة الصالحة للأكل.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
