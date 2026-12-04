@@ -255,7 +255,7 @@ export const FACTS = {
   },
   'nose-harm': {
     text: 'يضر الأنف: شم الروائح الخطرة، والتعرض للغبار ودخان السيارات، وعدم تنظيفه.',
-    say: 'الروايح الخطرة، والغبار، ودخان السيارات، كلها تضر الخشم.',
+    say: 'الروايح الخطرة والغبار ودخان السيارات تضر الخشم.',
   },
   smells: {
     text: 'رائحة الزهور جميلة، ورائحة القمامة والدخان مزعجة.',
@@ -330,11 +330,10 @@ export const FACTS = {
 export type FactId = keyof typeof FACTS
 
 /**
- * Whether Maryam reads the explanations. The voice credits of 1 December 2026 covered the questions,
- * choices and rows of this test; the explanations are recorded after the credits renew (2 December),
- * and until then they are shown on screen only.
+ * Whether Maryam reads the explanations. They were shown on screen only until their clips were
+ * recorded on 4 December 2026, once the voice credits renewed.
  */
-export const FACTS_SPOKEN = false
+export const FACTS_SPOKEN = true
 
 // ── Topics ────────────────────────────────────────────────────────────────
 export interface Topic {
